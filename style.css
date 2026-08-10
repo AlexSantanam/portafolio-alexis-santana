@@ -278,94 +278,80 @@ html{
     font-size: 14px;
 }
 /* Estas clases se agregaran dinamicamente mediante javascript */
-.skills .skill .javascript{
+.skills .skill .herramientas{
     width: 0%;
-    animation: 2s javascript forwards;
+    animation: 2s herramientas forwards;
 }
-@keyframes javascript {
+@keyframes herramientas {
     0%{width: 0%;}
-    100%{width: 55%;}
+    100%{width: 90%;}
 }
 
-.skills .skill .htmlcss{
+.skills .skill .analitica{
     width: 0%;
-    animation: 2s htmlcss forwards;
+    animation: 2s analitica forwards;
 }
-@keyframes htmlcss {
-    0%{width: 0%;}
-    100%{width: 75%;}
-}
-
-.skills .skill .photoshop{
-    width: 0%;
-    animation: 2s photoshop forwards;
-}
-@keyframes photoshop {
+@keyframes analitica {
     0%{width: 0%;}
     100%{width: 85%;}
 }
 
-.skills .skill .wordpress{
+.skills .skill .otrasherramientas{
     width: 0%;
-    animation: 2s wordpress forwards;
+    animation: 2s otrasherramientas forwards;
 }
-@keyframes wordpress {
+@keyframes otrasherramientas {
+    0%{width: 0%;}
+    100%{width: 70%;}
+}
+
+.skills .skill .backlog{
+    width: 0%;
+    animation: 2s backlog forwards;
+}
+@keyframes backlog {
+    0%{width: 0%;}
+    100%{width: 95%;}
+}
+
+.skills .skill .agile{
+    width: 0%;
+    animation: 2s agile forwards;
+}
+@keyframes agile {
     0%{width: 0%;}
     100%{width: 90%;}
 }
 
-.skills .skill .drupal{
+.skills .skill .stakeholders{
     width: 0%;
-    animation: 2s drupal forwards;
+    animation: 2s stakeholders forwards;
 }
-@keyframes drupal {
-    0%{width: 0%;}
-    100%{width: 40%;}
-}
-
-.skills .skill .comunicacion{
-    width: 0%;
-    animation: 2s comunicacion forwards;
-}
-@keyframes comunicacion {
+@keyframes stakeholders {
     0%{width: 0%;}
     100%{width: 90%;}
 }
-
-.skills .skill .trabajo{
-    width: 0%;
-    animation: 2s trabajo forwards;
+.skills .herramientas-ia{
+    margin-top: 20px;
+    text-align: center;
 }
-@keyframes trabajo {
-    0%{width: 0%;}
-    100%{width: 80%;}
+.skills .herramientas-ia h3{
+    font-size: 22px;
+    font-family: 'Righteous';
+    margin-bottom: 15px;
 }
-
-.skills .skill .creatividad{
-    width: 0%;
-    animation: 2s creatividad forwards;
+.skills .herramientas-ia .tags{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
-@keyframes creatividad {
-    0%{width: 0%;}
-    100%{width: 99%;}
-}
-
-.skills .skill .dedicacion{
-    width: 0%;
-    animation: 2s dedicacion forwards;
-}
-@keyframes dedicacion {
-    0%{width: 0%;}
-    100%{width: 85%;}
-}
-
-.skills .skill .proyect{
-    width: 0%;
-    animation: 2s proyect forwards;
-}
-@keyframes proyect {
-    0%{width: 0%;}
-    100%{width: 90%;}
+.skills .herramientas-ia .tags span{
+    background-color: #1CB698;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
 }
 /* SECCION CURRICULUM */
 .curriculum{
@@ -503,7 +489,10 @@ html{
 }
 .portfolio .galeria .proyecto img{
     width: 100%;
+    height: 260px;
     display: block;
+    object-fit: contain;
+    background-color: #1e2326;
 }
 .portfolio .galeria .proyecto .overlay{
     position: absolute;
@@ -511,10 +500,12 @@ html{
     width: 100%;
     height: 100%;
     text-align: center;
-    background: linear-gradient(rgba(28,182,152,.8), rgba(28,182,152,.8));
+    background: linear-gradient(rgba(28,182,152,.92), rgba(28,182,152,.92));
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
+    padding: 20px;
     transition: 1s;
     font-size: 18px;
     letter-spacing: 3px;
@@ -524,11 +515,69 @@ html{
     margin-bottom: 20px;
     transition: 1s;
 }
+.portfolio .galeria .proyecto .overlay p{
+    font-size: 14px;
+    letter-spacing: normal;
+    line-height: 20px;
+}
+.portfolio .galeria .proyecto .overlay a{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 16px;
+    border: 1px solid #fff;
+    border-radius: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: normal;
+    transition: .3s;
+}
+.portfolio .galeria .proyecto .overlay a:hover{
+    background-color: #fff;
+    color: #1CB698;
+}
 .portfolio .galeria .proyecto .overlay:hover{
     opacity: 1;
 }
 .portfolio .galeria .proyecto .overlay:hover h3{
     margin-bottom: 0px;
+}
+/* Experiencia Destacada */
+.portfolio .logros{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.portfolio .logros .logro{
+    background-color: #1e2326;
+    border-radius: 10px;
+    padding: 30px 20px;
+    width: 260px;
+    text-align: center;
+    transition: .3s;
+}
+.portfolio .logros .logro:hover{
+    background-color: #1CB698;
+}
+.portfolio .logros .logro i{
+    font-size: 32px;
+    color: #1CB698;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+.portfolio .logros .logro:hover i{
+    color: #fff;
+}
+.portfolio .logros .logro h3{
+    font-size: 18px;
+    font-family: 'Righteous';
+    margin-bottom: 10px;
+    padding: 0;
+}
+.portfolio .logros .logro p{
+    font-size: 14px;
+    line-height: 20px;
 }
 /* SECCION CONTACTO */
 .contacto{
