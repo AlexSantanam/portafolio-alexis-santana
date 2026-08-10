@@ -340,6 +340,21 @@ html{
     font-family: 'Righteous';
     margin-bottom: 15px;
 }
+.skills .herramientas-ia .grupo-tags{
+    margin-bottom: 18px;
+}
+.skills .herramientas-ia .grupo-tags:last-child{
+    margin-bottom: 0;
+}
+.skills .herramientas-ia .etiqueta-tags{
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1CB698;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
 .skills .herramientas-ia .tags{
     display: flex;
     flex-wrap: wrap;
