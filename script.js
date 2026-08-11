@@ -34,4 +34,234 @@ function efectoHabilidades(){
 //detecto el scrolling para aplicar la animacion de la barra de habilidades
 window.onscroll = function(){
     efectoHabilidades();
-} 
+};
+
+//Fondo animado de particulas (red tecnologica), reutilizable en varias secciones
+function iniciarFondoParticulas(idCanvas, idSeccion, opciones){
+    const canvas = document.getElementById(idCanvas);
+    const seccion = document.getElementById(idSeccion);
+    if(!canvas || !seccion) return;
+    const ctx = canvas.getContext("2d");
+    const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const config = Object.assign({
+        colores: ["#1CB698", "#1CE0B6", "#1C7BB6"],
+        densidad: 9000, // px cuadrados por particula
+        maxParticulas: 110,
+        distanciaLinea: 130
+    }, opciones || {});
+
+    let ancho, alto, particulas;
+
+    function crearParticulas(){
+        const cantidad = Math.min(config.maxParticulas, Math.floor((ancho * alto) / config.densidad));
+        particulas = Array.from({ length: cantidad }, function(){
+            return {
+                x: Math.random() * ancho,
+                y: Math.random() * alto,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 1.8 + 1,
+                color: config.colores[Math.floor(Math.random() * config.colores.length)]
+            };
+        });
+    }
+
+    function ajustarTamano(){
+        ancho = canvas.width = seccion.clientWidth;
+        alto = canvas.height = seccion.clientHeight;
+        crearParticulas();
+    }
+
+    function dibujar(){
+        ctx.clearRect(0, 0, ancho, alto);
+
+        for(let i = 0; i < particulas.length; i++){
+            const p = particulas[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if(p.x < 0 || p.x > ancho) p.vx *= -1;
+            if(p.y < 0 || p.y > alto) p.vy *= -1;
+
+            for(let j = i + 1; j < particulas.length; j++){
+                const q = particulas[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if(dist < config.distanciaLinea){
+                    ctx.strokeStyle = "rgba(28, 182, 152, " + (1 - dist / config.distanciaLinea) * 0.5 + ")";
+                    ctx.lineWidth = 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        for(const p of particulas){
+            ctx.beginPath();
+            ctx.fillStyle = p.color;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        if(!prefiereMenosMovimiento){
+            requestAnimationFrame(dibujar);
+        }
+    }
+
+    window.addEventListener("resize", ajustarTamano);
+    ajustarTamano();
+    dibujar();
+}
+
+iniciarFondoParticulas("fondoParticulas", "inicio");
+iniciarFondoParticulas("fondoParticulasContacto", "contacto", {
+    densidad: 12000,
+    maxParticulas: 90,
+    distanciaLinea: 150
+});
+
+//Traducciones al ingles. El español siempre se toma del propio HTML.
+const traducciones = {
+    en: {
+        "nav.inicio": "HOME",
+        "nav.sobremi": "ABOUT ME",
+        "nav.skills": "SKILLS",
+        "nav.curriculum": "RESUME",
+        "nav.portfolio": "PORTFOLIO",
+        "nav.contacto": "CONTACT",
+
+        "banner.subtitulo": "Product Owner | Applied AI | Business Analysis",
+
+        "sobremi.titulo": "About Me",
+        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Professional with experience in product management and work with multidisciplinary teams, focused on turning business needs into digital solutions. I'm currently complementing my experience with training in Artificial Intelligence and Prompt Engineering, aiming to apply these technologies to the design and evolution of products that create value for users and organizations. I'm collaborative, a continuous learner and results-oriented.",
+
+        "personal.titulo": "Personal Information",
+        "personal.cumpleanos": "Birthday",
+        "personal.telefono": "Phone",
+        "personal.direccion": "Address",
+        "personal.cargo": "Position",
+
+        "intereses.titulo": "Interests",
+        "intereses.juegos": "GAMES",
+        "intereses.musica": "MUSIC",
+        "intereses.viajar": "TRAVEL",
+        "intereses.libros": "BOOKS",
+        "intereses.fotos": "PHOTOS",
+
+        "cv.descargar": "Download CV",
+
+        "skills.backlog": "Backlog Management",
+        "skills.agile": "Agile Methodologies (Scrum / Kanban)",
+        "skills.stakeholder": "Stakeholder Communication",
+        "skills.ia.titulo": "AI Tools",
+        "skills.ia.grupo1": "AI for Product / Development",
+        "skills.ia.grupo2": "Generative AI (Video / Image)",
+        "skills.ia.grupo3": "Automation",
+
+        "curriculum.titulo": "Resume",
+        "curriculum.formacion.titulo": "Education & Certifications",
+        "curriculum.experiencia.titulo": "Work Experience",
+
+        "item.f1.h4": "AI Diploma Program",
+        "item.f1.fecha": "In progress",
+        "item.f1.p": "Applied training in Artificial Intelligence focused on the design and evolution of digital products.",
+        "item.f2.p": "Design and optimization of prompts for AI models applied to products and processes.",
+        "item.f3.p": "Professional certification in product management and prioritization under agile methodologies.",
+        "item.f4.p": "Certification in software project leadership.",
+        "item.f5.p": "Fundamentals of product management, prioritization and work with cross-functional teams.",
+        "item.f6.h4": "Frontend Developer (React, JS, HTML, CSS)",
+        "item.f6.p": "Intensive Frontend development bootcamp, technical foundation for understanding development teams' work.",
+        "item.f7.h4": "Data Analysis and Business Intelligence",
+        "item.f7.p": "Data analysis and visualization for data-driven decision making.",
+        "item.f8.h4": "Foreign Trade Engineering",
+        "item.f8.p": "Training in foreign trade, analytical and management foundation.",
+
+        "item.e1.h4": "Telecommunications Technician",
+        "item.e1.fecha": "Mar 2025 - Present",
+        "item.e1.p": "Installation, maintenance and support of telecommunications services, on-site diagnosis and troubleshooting, coordination with internal teams and tracking of requirements through management tools.",
+        "item.e2.fecha": "2024 - Present",
+        "item.e2.p": "Scope and user experience definition for AI-driven digital products (UniVerso693: 24/7 conversational agents) and end-to-end development of corporate websites (MELSA Real Estate Management), plus requirements gathering with clients for brand identity and digital presence, applying generative AI and automation with n8n.",
+        "item.e3.h4": "Functional Analyst (Product Owner functions)",
+        "item.e3.p": "Requirements gathering and analysis with stakeholders, backlog management and prioritization in coordination with the development team, definition of user stories and acceptance criteria, tracking via Jira and participation in agile ceremonies (Scrum).",
+        "item.e4.h4": "Regional Manager",
+        "item.e4.p": "Leadership of sales teams focused on meeting objectives, performance indicator tracking, client management and public/private bidding through Mercado Público.",
+        "item.e5.h4": "Branch Manager",
+        "item.e5.p": "Operational and commercial management of the branch, team coordination and fleet logistics for the mining and industrial sector, implementation of commercial strategies and management indicator control.",
+
+        "portfolio.titulo1": "CURRENT PROJECTS",
+        "portfolio.p1": "24/7 AI Agents — AI consulting landing page with interactive demos and ROI calculator.",
+        "portfolio.github": "View on GitHub",
+        "portfolio.p2": "Real Estate Management — Corporate website with property catalog and personalized advisory.",
+        "portfolio.titulo2": "HIGHLIGHTED EXPERIENCE",
+
+        "logro.h1": "Backlog Management",
+        "logro.p1": "Definition of user stories and acceptance criteria, prioritization together with the development team.",
+        "logro.h2": "Stakeholder Communication",
+        "logro.p2": "Requirements gathering and analysis with business areas and technical teams.",
+        "logro.h3t": "Agile Methodologies",
+        "logro.p3": "Active participation in Scrum ceremonies and continuous product improvement.",
+        "logro.h4t": "Commercial Leadership",
+        "logro.p4": "Regional Manager at Sanitex Chile: leadership of sales teams and objective fulfillment.",
+        "logro.h5t": "Operations Management",
+        "logro.p5": "Branch Manager at Rosselot: fleet coordination and compliance with mining sector regulations.",
+        "logro.h6t": "AI Applied to Product",
+        "logro.p6": "Training in Artificial Intelligence and Prompt Engineering applied to product design.",
+
+        "contacto.titulo": "CONTACT",
+        "contacto.nombre": "Your Name",
+        "contacto.telefono": "Phone Number",
+        "contacto.correo": "Email Address",
+        "contacto.tema": "Subject",
+        "contacto.mensaje": "Message",
+        "contacto.enviar": "Send Message",
+        "contacto.info.tel": "Contact: +56 9 7388 8336"
+    }
+};
+
+//Guarda el contenido original en español antes de cualquier cambio de idioma
+function inicializarI18n(){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+        el.dataset.esHtml = el.innerHTML;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
+        el.dataset.esPlaceholder = el.getAttribute("placeholder");
+    });
+}
+
+function cambiarIdioma(idioma){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+        const clave = el.getAttribute("data-i18n");
+        if(idioma === "es"){
+            el.innerHTML = el.dataset.esHtml;
+        }else if(traducciones[idioma] && traducciones[idioma][clave] !== undefined){
+            el.innerHTML = traducciones[idioma][clave];
+        }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
+        const clave = el.getAttribute("data-i18n-placeholder");
+        if(idioma === "es"){
+            el.setAttribute("placeholder", el.dataset.esPlaceholder);
+        }else if(traducciones[idioma] && traducciones[idioma][clave] !== undefined){
+            el.setAttribute("placeholder", traducciones[idioma][clave]);
+        }
+    });
+    document.documentElement.lang = idioma;
+    document.querySelectorAll(".lang-btn").forEach(function(btn){
+        btn.classList.toggle("active", btn.dataset.lang === idioma);
+    });
+    localStorage.setItem("idiomaPortafolio", idioma);
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+    inicializarI18n();
+    document.querySelectorAll(".lang-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+            cambiarIdioma(btn.dataset.lang);
+        });
+    });
+    const idiomaGuardado = localStorage.getItem("idiomaPortafolio") || "es";
+    cambiarIdioma(idiomaGuardado);
+});

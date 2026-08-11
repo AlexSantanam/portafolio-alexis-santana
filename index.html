@@ -21,14 +21,19 @@
             </div>
             <nav id="nav">
                 <ul>
-                    <li><a href="#inicio" onclick="seleccionar()">INICIO</a></li>
-                    <li><a href="#sobremi" onclick="seleccionar()">SOBRE MI</a></li>
-                    <li><a href="#skills" onclick="seleccionar()">SKILLS</a></li>
-                    <li><a href="#curriculum" onclick="seleccionar()">CURRICULUM</a></li>
-                    <li><a href="#portfolio" onclick="seleccionar()">PORTFOLIO</a></li>
-                    <li><a href="#contacto" onclick="seleccionar()">CONTACTO</a></li>
+                    <li><a href="#inicio" onclick="seleccionar()" data-i18n="nav.inicio">INICIO</a></li>
+                    <li><a href="#sobremi" onclick="seleccionar()" data-i18n="nav.sobremi">SOBRE MI</a></li>
+                    <li><a href="#skills" onclick="seleccionar()" data-i18n="nav.skills">SKILLS</a></li>
+                    <li><a href="#curriculum" onclick="seleccionar()" data-i18n="nav.curriculum">CURRICULUM</a></li>
+                    <li><a href="#portfolio" onclick="seleccionar()" data-i18n="nav.portfolio">PORTFOLIO</a></li>
+                    <li><a href="#contacto" onclick="seleccionar()" data-i18n="nav.contacto">CONTACTO</a></li>
                 </ul>
             </nav>
+            <div class="idioma-switch">
+                <button type="button" class="lang-btn active" data-lang="es">ES</button>
+                <span>|</span>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
             <div class="nav-responsive" onclick="mostrarOcultarMenu()">
                 <i class="fa-solid fa-bars"></i>
             </div>
@@ -37,16 +42,15 @@
 
     <!-- SECCION INICIO -->
     <section id="inicio" class="inicio">
+        <canvas id="fondoParticulas" class="fondo-particulas"></canvas>
         <div class="contenido-banner">
             <div class="contenedor-img">
-                <img src="img/redim2.png" alt="">
+                <img src="img/perfil.png" alt="Alexis Santana">
             </div>
             <h1>Alexis Santana</h1>
-            <h2>Product Owner | IA Aplicada | Business Analysis</h2>
+            <h2 data-i18n="banner.subtitulo">Product Owner | IA Aplicada | Business Analysis</h2>
             <div class="redes">
-                <a href="https://www.facebook.com/alexis.santana.1420"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/alex_santamira?utm_source=qr&igsh=N2p4bmhpcWJ4b3Ns"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/alexis-santana-a64ab573/"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.linkedin.com/in/alexis-santana-a64ab573/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
             </div>
         </div>
     </section>
@@ -54,20 +58,20 @@
     <!-- SECCION SOBRE MI -->
     <section id="sobremi" class="sobremi">
         <div class="contenido-seccion">
-            <h2>Sobre Mí</h2>
-            <p><span>Hola, soy Alex Santana.</span> Profesional con experiencia en gestión de productos y trabajo con equipos multidisciplinarios, enfocado en transformar necesidades de negocio en soluciones digitales. Actualmente complemento mi experiencia con formación en Inteligencia Artificial y Prompt Engineering, buscando aplicar estas tecnologías en el diseño y evolución de productos que generen valor para usuarios y organizaciones. Me caracterizo por una actitud colaborativa, aprendizaje continuo y orientación a resultados.</p>
+            <h2 data-i18n="sobremi.titulo">Sobre Mí</h2>
+            <p data-i18n="sobremi.bio"><span>Hola, soy Alex Santana.</span> Profesional con experiencia en gestión de productos y trabajo con equipos multidisciplinarios, enfocado en transformar necesidades de negocio en soluciones digitales. Actualmente complemento mi experiencia con formación en Inteligencia Artificial y Prompt Engineering, buscando aplicar estas tecnologías en el diseño y evolución de productos que generen valor para usuarios y organizaciones. Me caracterizo por una actitud colaborativa, aprendizaje continuo y orientación a resultados.</p>
 
             <div class="fila">
                 <!-- datos personales -->
                 <div class="col">
-                    <h3>Datos Personales</h3>
+                    <h3 data-i18n="personal.titulo">Datos Personales</h3>
                     <ul>
                         <li>
-                            <strong>Cumpleaños</strong>
+                            <strong data-i18n="personal.cumpleanos">Cumpleaños</strong>
                             26-09-1984
                         </li>
                         <li>
-                            <strong>Teléfono</strong>
+                            <strong data-i18n="personal.telefono">Teléfono</strong>
                             +56 9 7388 8336
                         </li>
                         <li>
@@ -79,11 +83,11 @@
                             www.alexissantana.com
                         </li>
                         <li>
-                            <strong>Dirección</strong>
+                            <strong data-i18n="personal.direccion">Dirección</strong>
                             Valentin Letelier s/n, Villa Alemana, Chile.
                         </li>
                         <li>
-                            <strong>Cargo</strong>
+                            <strong data-i18n="personal.cargo">Cargo</strong>
                             <span>PRODUCT OWNER</span>
                         </li>
                     </ul>
@@ -91,19 +95,19 @@
 
                 <!-- intereses -->
                 <div class="col">
-                    <h3>Intereses</h3>
+                    <h3 data-i18n="intereses.titulo">Intereses</h3>
                     <div class="contenedor-intereses">
                         <div class="interes">
                             <i class="fa-solid fa-gamepad"></i>
-                            <span>JUEGOS</span>
+                            <span data-i18n="intereses.juegos">JUEGOS</span>
                         </div>
                         <div class="interes">
                             <i class="fa-solid fa-headphones"></i>
-                            <span>MUSICA</span>
+                            <span data-i18n="intereses.musica">MUSICA</span>
                         </div>
                         <div class="interes">
                             <i class="fa-solid fa-plane"></i>
-                            <span>VIAJAR</span>
+                            <span data-i18n="intereses.viajar">VIAJAR</span>
                         </div>
                         <div class="interes">
                             <i class="fa-brands fa-apple"></i>
@@ -115,7 +119,7 @@
                         </div>
                         <div class="interes">
                             <i class="fa-solid fa-book"></i>
-                            <span>LIBROS</span>
+                            <span data-i18n="intereses.libros">LIBROS</span>
                         </div>
                         <div class="interes">
                             <i class="fa-solid fa-person-biking"></i>
@@ -123,15 +127,15 @@
                         </div>
                         <div class="interes">
                             <i class="fa-solid fa-camera"></i>
-                            <span>FOTOS</span>
+                            <span data-i18n="intereses.fotos">FOTOS</span>
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
             <a href="Profile.pdf" download="CurriculumVitae_AlexisSantana.pdf" class="boton-cv">
                 <button type="button">
-                    Descargar CV <i class="fa-solid fa-download"></i>
+                    <span data-i18n="cv.descargar">Descargar CV</span> <i class="fa-solid fa-download"></i>
                     <span class="overlay"></span>
                 </button>
             </a>
@@ -184,7 +188,7 @@
                 <div class="col">
                     <h3>Professional Skills</h3>
                     <div class="skill">
-                        <span>Gestión de Backlog</span>
+                        <span data-i18n="skills.backlog">Gestión de Backlog</span>
                         <div class="barra-skill">
                             <div class="progreso">
                                 <span>95%</span>
@@ -192,7 +196,7 @@
                         </div>
                     </div>
                     <div class="skill">
-                        <span>Metodologías Ágiles (Scrum / Kanban)</span>
+                        <span data-i18n="skills.agile">Metodologías Ágiles (Scrum / Kanban)</span>
                         <div class="barra-skill">
                             <div class="progreso">
                                 <span>90%</span>
@@ -200,7 +204,7 @@
                         </div>
                     </div>
                     <div class="skill">
-                        <span>Comunicación con Stakeholders</span>
+                        <span data-i18n="skills.stakeholder">Comunicación con Stakeholders</span>
                         <div class="barra-skill">
                             <div class="progreso">
                                 <span>90%</span>
@@ -210,9 +214,9 @@
                 </div>
             </div>
             <div class="herramientas-ia">
-                <h3>Herramientas IA</h3>
+                <h3 data-i18n="skills.ia.titulo">Herramientas IA</h3>
                 <div class="grupo-tags">
-                    <span class="etiqueta-tags">IA para Producto / Desarrollo</span>
+                    <span class="etiqueta-tags" data-i18n="skills.ia.grupo1">IA para Producto / Desarrollo</span>
                     <div class="tags">
                         <span>Claude Code</span>
                         <span>ChatGPT</span>
@@ -221,7 +225,7 @@
                     </div>
                 </div>
                 <div class="grupo-tags">
-                    <span class="etiqueta-tags">IA Generativa (Video / Imagen)</span>
+                    <span class="etiqueta-tags" data-i18n="skills.ia.grupo2">IA Generativa (Video / Imagen)</span>
                     <div class="tags">
                         <span>Flow</span>
                         <span>Veo 3</span>
@@ -229,7 +233,7 @@
                     </div>
                 </div>
                 <div class="grupo-tags">
-                    <span class="etiqueta-tags">Automatización</span>
+                    <span class="etiqueta-tags" data-i18n="skills.ia.grupo3">Automatización</span>
                     <div class="tags">
                         <span>n8n</span>
                     </div>
@@ -241,15 +245,15 @@
     <!-- SECCION CURRICULUM -->
     <section id="curriculum" class="curriculum">
         <div class="contenido-seccion">
-            <h2>Curriculum</h2>
+            <h2 data-i18n="curriculum.titulo">Curriculum</h2>
             <div class="fila">
                 <div class="col izquierda">
-                    <h3>Formación y Certificaciones</h3>
+                    <h3 data-i18n="curriculum.formacion.titulo">Formación y Certificaciones</h3>
                     <div class="item izq">
-                        <h4>Diplomatura en Inteligencia Artificial</h4>
+                        <h4 data-i18n="item.f1.h4">Diplomatura en Inteligencia Artificial</h4>
                         <span class="casa">HumAI</span>
-                        <span class="fecha">En curso</span>
-                        <p>Formación aplicada en Inteligencia Artificial orientada al diseño y evolución de productos digitales.</p>
+                        <span class="fecha" data-i18n="item.f1.fecha">En curso</span>
+                        <p data-i18n="item.f1.p">Formación aplicada en Inteligencia Artificial orientada al diseño y evolución de productos digitales.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
@@ -258,7 +262,7 @@
                         <h4>Prompt Engineering</h4>
                         <span class="casa">HumAI</span>
                         <span class="fecha">2026</span>
-                        <p>Diseño y optimización de prompts para modelos de IA aplicados a productos y procesos.</p>
+                        <p data-i18n="item.f2.p">Diseño y optimización de prompts para modelos de IA aplicados a productos y procesos.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
@@ -267,7 +271,7 @@
                         <h4>Scrum Product Owner Professional Certificate (SPOPC)</h4>
                         <span class="casa">Certiprof</span>
                         <span class="fecha">2026</span>
-                        <p>Certificación profesional en gestión y priorización de producto bajo metodologías ágiles.</p>
+                        <p data-i18n="item.f3.p">Certificación profesional en gestión y priorización de producto bajo metodologías ágiles.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
@@ -276,7 +280,7 @@
                         <h4>Software Project Leader Professional Certificate (SPLPC)</h4>
                         <span class="casa">Certiprof</span>
                         <span class="fecha">2026</span>
-                        <p>Certificación en liderazgo de proyectos de software.</p>
+                        <p data-i18n="item.f4.p">Certificación en liderazgo de proyectos de software.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
@@ -285,34 +289,34 @@
                         <h4>Product Manager</h4>
                         <span class="casa">Coderhouse</span>
                         <span class="fecha">2024</span>
-                        <p>Fundamentos de gestión de producto, priorización y trabajo con equipos multidisciplinarios.</p>
+                        <p data-i18n="item.f5.p">Fundamentos de gestión de producto, priorización y trabajo con equipos multidisciplinarios.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
                     </div>
                     <div class="item izq">
-                        <h4>Desarrollador Frontend (React, JS, HTML, CSS)</h4>
+                        <h4 data-i18n="item.f6.h4">Desarrollador Frontend (React, JS, HTML, CSS)</h4>
                         <span class="casa">Academlo</span>
                         <span class="fecha">2023 - 2024</span>
-                        <p>Bootcamp intensivo de desarrollo Frontend, base técnica para entender el trabajo de los equipos de desarrollo.</p>
+                        <p data-i18n="item.f6.p">Bootcamp intensivo de desarrollo Frontend, base técnica para entender el trabajo de los equipos de desarrollo.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
                     </div>
                     <div class="item izq">
-                        <h4>Análisis de Datos y Business Intelligence</h4>
+                        <h4 data-i18n="item.f7.h4">Análisis de Datos y Business Intelligence</h4>
                         <span class="casa">Platzi</span>
                         <span class="fecha">2024</span>
-                        <p>Análisis y visualización de datos para la toma de decisiones basada en datos.</p>
+                        <p data-i18n="item.f7.p">Análisis y visualización de datos para la toma de decisiones basada en datos.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
                     </div>
                     <div class="item izq">
-                        <h4>Ingeniería en Comercio Exterior</h4>
+                        <h4 data-i18n="item.f8.h4">Ingeniería en Comercio Exterior</h4>
                         <span class="casa">Instituto Profesional Providencia (IPP)</span>
                         <span class="fecha">2014 - 2019</span>
-                        <p>Formación en comercio exterior, base analítica y de gestión.</p>
+                        <p data-i18n="item.f8.p">Formación en comercio exterior, base analítica y de gestión.</p>
                         <div class="conectori">
                             <div class="circuloi"></div>
                         </div>
@@ -320,12 +324,12 @@
                 </div>
 
                 <div class="col derecha">
-                    <h3>Experiencia de trabajo</h3>
+                    <h3 data-i18n="curriculum.experiencia.titulo">Experiencia de trabajo</h3>
                     <div class="item der">
-                        <h4>Técnico en Telecomunicaciones</h4>
+                        <h4 data-i18n="item.e1.h4">Técnico en Telecomunicaciones</h4>
                         <span class="casa">Dominion SpA</span>
-                        <span class="fecha">Mar 2025 - Actualidad</span>
-                        <p>Instalación, mantenimiento y soporte de servicios de telecomunicaciones, diagnóstico y resolución de incidencias técnicas en terreno, coordinación con equipos internos y seguimiento de requerimientos mediante herramientas de gestión.</p>
+                        <span class="fecha" data-i18n="item.e1.fecha">Mar 2025 - Actualidad</span>
+                        <p data-i18n="item.e1.p">Instalación, mantenimiento y soporte de servicios de telecomunicaciones, diagnóstico y resolución de incidencias técnicas en terreno, coordinación con equipos internos y seguimiento de requerimientos mediante herramientas de gestión.</p>
                         <div class="conectord">
                             <div class="circulod"></div>
                         </div>
@@ -333,35 +337,35 @@
                     <div class="item der">
                         <h4>Freelancer</h4>
                         <span class="casa">Proyectos Independientes</span>
-                        <span class="fecha">2024 - Actualidad</span>
-                        <p>Definición de alcance y experiencia de usuario para productos digitales impulsados por IA (UniVerso693: agentes conversacionales 24/7) y desarrollo end-to-end de sitios corporativos (MELSA Gestión Inmobiliaria), además de levantamiento de requerimientos con clientes para identidad de marca y presencia digital, aplicando IA generativa y automatización con n8n.</p>
+                        <span class="fecha" data-i18n="item.e2.fecha">2024 - Actualidad</span>
+                        <p data-i18n="item.e2.p">Definición de alcance y experiencia de usuario para productos digitales impulsados por IA (UniVerso693: agentes conversacionales 24/7) y desarrollo end-to-end de sitios corporativos (MELSA Gestión Inmobiliaria), además de levantamiento de requerimientos con clientes para identidad de marca y presencia digital, aplicando IA generativa y automatización con n8n.</p>
                         <div class="conectord">
                             <div class="circulod"></div>
                         </div>
                     </div>
                     <div class="item der">
-                        <h4>Analista Funcional (funciones de Product Owner)</h4>
+                        <h4 data-i18n="item.e3.h4">Analista Funcional (funciones de Product Owner)</h4>
                         <span class="casa">LPA Group</span>
                         <span class="fecha">Feb 2021 - Nov 2024</span>
-                        <p>Levantamiento y análisis de requerimientos junto a stakeholders, gestión y priorización de backlog en coordinación con el equipo de desarrollo, definición de historias de usuario y criterios de aceptación, seguimiento mediante Jira y participación en ceremonias ágiles (Scrum).</p>
+                        <p data-i18n="item.e3.p">Levantamiento y análisis de requerimientos junto a stakeholders, gestión y priorización de backlog en coordinación con el equipo de desarrollo, definición de historias de usuario y criterios de aceptación, seguimiento mediante Jira y participación en ceremonias ágiles (Scrum).</p>
                         <div class="conectord">
                             <div class="circulod"></div>
                         </div>
                     </div>
                     <div class="item der">
-                        <h4>Jefe Zonal</h4>
+                        <h4 data-i18n="item.e4.h4">Jefe Zonal</h4>
                         <span class="casa">Sanitex Chile</span>
                         <span class="fecha">10.2018 - 01.2021</span>
-                        <p>Liderazgo de equipos comerciales orientados al cumplimiento de objetivos, seguimiento de indicadores de desempeño, gestión de clientes y licitaciones públicas y privadas a través de Mercado Público.</p>
+                        <p data-i18n="item.e4.p">Liderazgo de equipos comerciales orientados al cumplimiento de objetivos, seguimiento de indicadores de desempeño, gestión de clientes y licitaciones públicas y privadas a través de Mercado Público.</p>
                         <div class="conectord">
                             <div class="circulod"></div>
                         </div>
                     </div>
                     <div class="item der">
-                        <h4>Jefe Sucursal</h4>
+                        <h4 data-i18n="item.e5.h4">Jefe Sucursal</h4>
                         <span class="casa">Rosselot y Figueroa Ltda.</span>
                         <span class="fecha">02.2012 - 08.2018</span>
-                        <p>Gestión operativa y comercial de la sucursal, coordinación de equipos y logística de flotas para el sector minero e industrial, implementación de estrategias comerciales y control de indicadores de gestión.</p>
+                        <p data-i18n="item.e5.p">Gestión operativa y comercial de la sucursal, coordinación de equipos y logística de flotas para el sector minero e industrial, implementación de estrategias comerciales y control de indicadores de gestión.</p>
                         <div class="conectord">
                             <div class="circulod"></div>
                         </div>
@@ -374,56 +378,56 @@
     <!-- SECCION PORTFOLIO -->
     <section id="portfolio" class="portfolio">
         <div class="contenido-seccion">
-            <h2>PROYECTOS ACTUALES</h2>
+            <h2 data-i18n="portfolio.titulo1">PROYECTOS ACTUALES</h2>
             <div class="galeria">
                 <div class="proyecto">
                     <img src="img/logo-universo693.png" alt="UniVerso693">
                     <div class="overlay">
                         <h3>UniVerso693</h3>
-                        <p>Agentes de IA 24/7 — Landing de consultoría IA con demos interactivos y calculadora de ROI.</p>
-                        <a href="https://github.com/AlexSantanam/Uni-Verso693" target="_blank" rel="noopener">Ver en GitHub</a>
+                        <p data-i18n="portfolio.p1">Agentes de IA 24/7 — Landing de consultoría IA con demos interactivos y calculadora de ROI.</p>
+                        <a href="https://github.com/AlexSantanam/Uni-Verso693" target="_blank" rel="noopener" data-i18n="portfolio.github">Ver en GitHub</a>
                     </div>
                 </div>
                 <div class="proyecto">
                     <img src="img/logo-melsa.jpg" alt="MELSA Gestión Inmobiliaria">
                     <div class="overlay">
                         <h3>MELSA</h3>
-                        <p>Gestión Inmobiliaria — Sitio corporativo con catálogo de propiedades y asesoría personalizada.</p>
+                        <p data-i18n="portfolio.p2">Gestión Inmobiliaria — Sitio corporativo con catálogo de propiedades y asesoría personalizada.</p>
                     </div>
                 </div>
             </div>
 
-            <h2>EXPERIENCIA DESTACADA</h2>
+            <h2 data-i18n="portfolio.titulo2">EXPERIENCIA DESTACADA</h2>
             <div class="logros">
                 <div class="logro">
                     <i class="fa-solid fa-list-check"></i>
-                    <h3>Gestión de Backlog</h3>
-                    <p>Definición de historias de usuario y criterios de aceptación, priorización junto al equipo de desarrollo.</p>
+                    <h3 data-i18n="logro.h1">Gestión de Backlog</h3>
+                    <p data-i18n="logro.p1">Definición de historias de usuario y criterios de aceptación, priorización junto al equipo de desarrollo.</p>
                 </div>
                 <div class="logro">
                     <i class="fa-solid fa-comments"></i>
-                    <h3>Comunicación con Stakeholders</h3>
-                    <p>Levantamiento y análisis de requerimientos junto a áreas de negocio y equipos técnicos.</p>
+                    <h3 data-i18n="logro.h2">Comunicación con Stakeholders</h3>
+                    <p data-i18n="logro.p2">Levantamiento y análisis de requerimientos junto a áreas de negocio y equipos técnicos.</p>
                 </div>
                 <div class="logro">
                     <i class="fa-solid fa-arrows-rotate"></i>
-                    <h3>Metodologías Ágiles</h3>
-                    <p>Participación activa en ceremonias Scrum y mejora continua del producto.</p>
+                    <h3 data-i18n="logro.h3t">Metodologías Ágiles</h3>
+                    <p data-i18n="logro.p3">Participación activa en ceremonias Scrum y mejora continua del producto.</p>
                 </div>
                 <div class="logro">
                     <i class="fa-solid fa-chart-line"></i>
-                    <h3>Liderazgo Comercial</h3>
-                    <p>Jefe Zonal en Sanitex Chile: liderazgo de equipos comerciales y cumplimiento de objetivos.</p>
+                    <h3 data-i18n="logro.h4t">Liderazgo Comercial</h3>
+                    <p data-i18n="logro.p4">Jefe Zonal en Sanitex Chile: liderazgo de equipos comerciales y cumplimiento de objetivos.</p>
                 </div>
                 <div class="logro">
                     <i class="fa-solid fa-truck-fast"></i>
-                    <h3>Gestión Operativa</h3>
-                    <p>Jefe Sucursal en Rosselot: coordinación de flotas y cumplimiento de normativas del sector minero.</p>
+                    <h3 data-i18n="logro.h5t">Gestión Operativa</h3>
+                    <p data-i18n="logro.p5">Jefe Sucursal en Rosselot: coordinación de flotas y cumplimiento de normativas del sector minero.</p>
                 </div>
                 <div class="logro">
                     <i class="fa-solid fa-robot"></i>
-                    <h3>IA Aplicada a Producto</h3>
-                    <p>Formación en Inteligencia Artificial y Prompt Engineering aplicada al diseño de producto.</p>
+                    <h3 data-i18n="logro.h6t">IA Aplicada a Producto</h3>
+                    <p data-i18n="logro.p6">Formación en Inteligencia Artificial y Prompt Engineering aplicada al diseño de producto.</p>
                 </div>
             </div>
         </div>
@@ -431,24 +435,25 @@
 
     <!-- SECCION CONTACTO -->
     <section id="contacto" class="contacto">
+        <canvas id="fondoParticulasContacto" class="fondo-particulas"></canvas>
         <div class="contenido-seccion">
-            <h2>CONTACTO</h2>
+            <h2 data-i18n="contacto.titulo">CONTACTO</h2>
             <div class="fila">
                 <!-- Formulario -->
                 <div class="col">
-                    <input type="text" placeholder="Tú Nombre">
-                    <input type="text" placeholder="Número telefónico">
-                    <input type="text" placeholder="Dirección de correo">
-                    <input type="text" placeholder="Tema">
-                    <textarea name="" id="" cols="30" rows="10" placeholder="Mensaje"></textarea>
+                    <input type="text" placeholder="Tú Nombre" data-i18n-placeholder="contacto.nombre">
+                    <input type="text" placeholder="Número telefónico" data-i18n-placeholder="contacto.telefono">
+                    <input type="text" placeholder="Dirección de correo" data-i18n-placeholder="contacto.correo">
+                    <input type="text" placeholder="Tema" data-i18n-placeholder="contacto.tema">
+                    <textarea name="" id="" cols="30" rows="10" placeholder="Mensaje" data-i18n-placeholder="contacto.mensaje"></textarea>
                     <button>
-                        Enviar Mensaje<i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="contacto.enviar">Enviar Mensaje</span><i class="fa-solid fa-paper-plane"></i>
                         <span class="overlay"></span>
                     </button>
                 </div>
                 <!-- Mapa -->
                 <div class="col">
-                    <img src="img/Captura de pantalla 2024-01-11 194722.jpg" alt="">
+                    <img src="img/contacto-fondo.png" alt="Villa Alemana, Chile">
                     <div class="info">
                         <ul>
                             <li>
@@ -457,7 +462,7 @@
                             </li>
                             <li>
                                 <i class="fa-solid fa-mobile-screen"></i>
-                                Contacto: +56 9 7388 8336
+                                <span data-i18n="contacto.info.tel">Contacto: +56 9 7388 8336</span>
                             </li>
                             <li>
                                 <i class="fa-solid fa-envelope"></i>
@@ -476,13 +481,14 @@
             <i class="fa-solid fa-angles-up"></i>
         </a>
         <div class="redes">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-skype"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#"><i class="fa-solid fa-rss"></i></a>
+            <a href="https://www.linkedin.com/in/alexis-santana-a64ab573/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
         </div>
     </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/56973888336?text=hola%2C%20vengo%20desde%20tu%20portafolio%2C%20quisiera%20contactarte" class="whatsapp-flotante" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script src="script.js"></script>
 </body>
