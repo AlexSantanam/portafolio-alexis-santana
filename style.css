@@ -460,6 +460,21 @@ html{
     font-size: 20px;
     margin-bottom: 10px;
 }
+.curriculum .fila .item h4 a{
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255,255,255,.35);
+    transition: .3s;
+}
+.curriculum .fila .item h4 a:hover{
+    color: #1CB698;
+    border-bottom-color: #1CB698;
+}
+.curriculum .fila .item h4 a i{
+    font-size: 13px;
+    margin-left: 6px;
+    color: #1CB698;
+}
 .curriculum .fila .item .casa{
     color: #1CB698;
     font-size: 22px;
