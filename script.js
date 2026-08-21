@@ -133,7 +133,7 @@ const traducciones = {
         "nav.portfolio": "PORTFOLIO",
         "nav.contacto": "CONTACT",
 
-        "banner.subtitulo": "Product Owner | Applied AI | Business Analysis",
+        "banner.subtitulo": "Product Owner | Full-Stack &amp; Applied AI | Business Analysis",
 
         "sobremi.titulo": "About Me",
         "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> I come from the business side —product management and functional analysis— and over the last few years I added the technical side: designing and building digital products end to end, from data architecture to integrating AI in production. I've built and maintained real platforms, with payments, authentication and database-level security, not just mockups. I complement this with training in Artificial Intelligence and Prompt Engineering, applying it where it actually adds value.",
