@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetBook — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio: PWA social y geolocalizada para tutores de mascotas, con reels, alertas de rescate en tiempo real y pasaporte de salud digital.">
+<link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
+    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E;
+    --code-bg:#0B0F0E; --code-ink:#CFE6DE;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color: var(--accent); }
+  .volver{ position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); padding: 16px 1.5rem; }
+  .volver a{ display:inline-flex; align-items:center; gap:8px; color: var(--ink-soft); text-decoration:none; font-size: 0.9rem; transition: color .2s; }
+  .volver a:hover{ color: var(--accent); }
+  .wrap{ max-width:780px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1.25rem 4rem; } }
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem; }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.2rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.1rem; color:var(--ink-soft); max-width:62ch; margin:0 0 2.2rem; text-wrap:balance; }
+  .meta-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem; }
+  .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
+  .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
+  .meta-cell .v{ font-size:.92rem; font-weight:500; }
+  section{ margin-bottom:3.4rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
+  .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
+  .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
+  section > p{ max-width:66ch; color:var(--ink); }
+  section > p + p{ margin-top:.9rem; }
+  .pull{ font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft); border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:56ch; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
+  .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
+  .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.teal{ background:var(--accent); }
+  .dot.amber{ background:var(--amber); }
+  .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem 1.8rem 1.9rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
+  .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
+  .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
+  .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
+  .stack-group{ margin-bottom:1.3rem; }
+  .stack-group:last-child{ margin-bottom:0; }
+  .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:.78rem; background:var(--surface); border:1px solid var(--line); color:var(--ink); padding:.35rem .7rem; border-radius:7px; }
+  footer{ margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  footer .accent-word{ color:var(--accent); font-weight:600; }
+  footer a{ text-decoration:none; }
+  code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+  pre.tree{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:1.2rem 1.4rem; overflow-x:auto; font-family:"IBM Plex Mono",monospace; font-size:.78rem; line-height:1.55; margin-top:1rem; }
+</style>
+</head>
+<body>
+
+<div class="volver">
+  <a href="index.html#portfolio">&larr; Volver al portafolio</a>
+</div>
+
+<div class="wrap">
+
+  <span class="eyebrow">Caso de estudio · PWA en desarrollo</span>
+  <h1 class="title">PetBook</h1>
+  <p class="dek">Red social y plataforma integral para mascotas y tutores: feed multimedia, reels verticales, mapas comunitarios en tiempo real, alertas de rescate con geocercas y pasaporte de salud digital.</p>
+
+  <div class="meta-strip">
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Full-Stack Architect &amp; Frontend Lead</span></div>
+    <div class="meta-cell"><span class="k">Tipo</span><span class="v">PWA reactiva y geolocalizada</span></div>
+    <div class="meta-cell"><span class="k">Frontend</span><span class="v">React 18 · TypeScript · Vite</span></div>
+    <div class="meta-cell"><span class="k">Backend</span><span class="v">Firebase · Firestore</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>El problema y la visión</h2></div>
+    <p>La información y las interacciones de los tutores de mascotas están fragmentadas: redes generalistas para lo social, carnets médicos de papel fáciles de extraviar, grupos aislados de mensajería para alertas de mascotas perdidas, y poca visibilidad digital para servicios veterinarios locales.</p>
+    <p>PetBook se plantea como plataforma todo-en-uno donde la mascota es el centro de identidad, combinando engagement social (feed + reels), utilidad vital (alertas de extravío con mapas dinámicos y chat de coordinación) y salud preventiva (pasaporte médico con recordatorios de vacunas y desparasitación).</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Arquitectura de datos</h2></div>
+    <p>Modelo NoSQL en Firestore con listeners reactivos (<code>onSnapshot</code>) para consultas de baja latencia y alta concurrencia. La mascota, no el usuario, es la entidad central del grafo social.</p>
+    <pre class="tree">├── /users/{userId}                    # Perfil de usuario (tutor, plan, preferencias)
+├── /pets/{petId}                      # Entidad central: mascota (raza, edad, microchip, salud)
+│    └── /medical_records/{recordId}   # Vacunas, peso, cirugías, desparasitaciones
+├── /posts/{postId}                    # Publicaciones del feed
+│    └── /comments/{commentId}
+├── /reels/{reelId}                    # Videos cortos verticales
+│    └── /comments/{commentId}
+├── /reel_likes/{reelId_userId}        # Previene likes duplicados en O(1)
+├── /lost_alerts/{alertId}             # Alertas de extravío (estado, coordenadas)
+│    └── /messages/{msgId}             # Chat en vivo de rescate vecinal
+├── /activities/{activityId}           # Paseos y quedadas grupales
+│    └── /messages/{msgId}
+├── /businesses/{businessId}           # Directorio de servicios pet-friendly
+└── /notifications/{notifId}           # Likes, comentarios, seguidores</pre>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Módulos principales</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Red social &amp; reels</h3>
+        <p>Feed con reacciones optimistas y comentarios en tiempo real, reels verticales estilo TikTok con auto-play, y perfiles centrados en la mascota (no en el tutor).</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Rescate &amp; alertas</h3>
+        <p>Reporte de mascota extraviada con foto y coordenadas, mapa de calor de avistamientos, y chat de cuadrilla en vivo dentro de cada alerta.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Salud preventiva</h3>
+        <p>Pasaporte digital con vacunas, tratamientos, peso histórico y alergias, más calculadora de edad humana según especie y tamaño.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Directorio &amp; paseos</h3>
+        <p>Mapa interactivo de veterinarias, parques y cafeterías pet-friendly, y creación de quedadas comunitarias con sala de chat grupal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Retos técnicos resueltos</h2></div>
+    <p>El ciclo de desarrollo incluyó diagnóstico y resolución de problemas reales de arquitectura, no solo features nuevas.</p>
+    <div class="deepdive">
+      <span class="tag">Bitácora de diagnóstico</span>
+      <h3>Módulos, tipos y ruido visual</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Vite/Rollup: Could not resolve "./components/ActivityChatModal" desde App.tsx</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Implementación modular del componente con su tipo <code>PetActivityMessage</code> y suscripciones reactivas en services.ts</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Contratos de datos desalineados en LostPetChatModal / PromoteBusinessModal</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Tipos centralizados en types.ts y funciones auxiliares desacopladas en lib/services.ts</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Saturación visual por elementos promocionales en cabecera móvil</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Botón de membresía reemplazado por campana de notificaciones con contador flotante</span></div>
+      </div>
+      <p><strong>Caso destacado:</strong> alertas con geocercas + chat de rescate en vivo — en vez de un afiche estático, los vecinos ven la alerta en su mapa, reportan avistamientos geolocalizados y coordinan la búsqueda dentro del hilo del animal extraviado, sin compartir números telefónicos privados.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Stack técnico</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Frontend</span>
+      <div class="chips"><span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Motion</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Backend &amp; datos</span>
+      <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Geolocalización</span>
+      <div class="chips"><span class="chip">Leaflet</span><span class="chip">OpenStreetMap</span><span class="chip">Geohash</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Métricas</h2></div>
+    <div class="grid">
+      <div class="card"><h3>100%</h3><p>Tipado en TypeScript, cero errores de linter.</p></div>
+      <div class="card"><h3>&lt; 600ms</h3><p>Tiempo de compilación en producción (Vite + esbuild).</p></div>
+      <div class="card"><h3>Tiempo real</h3><p>Interacciones reactivas vía Firestore Snapshot Streams.</p></div>
+      <div class="card"><h3>100%</h3><p>Responsivo: móvil, tablet y escritorio.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>PetBook · en desarrollo</span>
+    <span class="accent-word">Red social para mascotas</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

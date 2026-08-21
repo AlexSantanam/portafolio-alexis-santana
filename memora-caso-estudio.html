@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEMORA — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio técnico: arquitectura, integraciones y diagnóstico de un bug de RLS en MEMORA, plataforma SaaS de memoriales digitales.">
+<link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
+    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E;
+    --code-bg:#0B0F0E; --code-ink:#CFE6DE;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color: var(--accent); }
+
+  .volver{
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 1.5rem;
+  }
+  .volver a{
+    display:inline-flex; align-items:center; gap:8px;
+    color: var(--ink-soft); text-decoration:none; font-size: 0.9rem;
+    transition: color .2s;
+  }
+  .volver a:hover{ color: var(--accent); }
+
+  .wrap{ max-width:780px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1.25rem 4rem; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.2rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.1rem; color:var(--ink-soft); max-width:62ch; margin:0 0 2.2rem; text-wrap:balance; }
+
+  .meta-strip{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem;
+  }
+  .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
+  .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
+  .meta-cell .v{ font-size:.92rem; font-weight:500; }
+
+  section{ margin-bottom:3.4rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
+  .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
+  .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
+  section > p{ max-width:66ch; color:var(--ink); }
+  section > p + p{ margin-top:.9rem; }
+
+  .pull{
+    font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft);
+    border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:56ch;
+  }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
+  .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
+  .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.teal{ background:var(--accent); }
+  .dot.amber{ background:var(--amber); }
+
+  .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem 1.8rem 1.9rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
+  .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
+  .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
+  .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
+
+  .stack-group{ margin-bottom:1.3rem; }
+  .stack-group:last-child{ margin-bottom:0; }
+  .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:.78rem; background:var(--surface); border:1px solid var(--line); color:var(--ink); padding:.35rem .7rem; border-radius:7px; }
+
+  footer{ margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  footer .accent-word{ color:var(--accent); font-weight:600; }
+  footer a{ text-decoration:none; }
+
+  code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<div class="volver">
+  <a href="index.html#portfolio"><i class="fa-solid fa-arrow-left"></i>&larr; Volver al portafolio</a>
+</div>
+
+<div class="wrap">
+
+  <span class="eyebrow">Caso de estudio · producto en producción</span>
+  <h1 class="title">MEMORA</h1>
+  <p class="dek">Plataforma SaaS de memoriales digitales para personas y mascotas, construida para el mercado chileno — de un prototipo en localStorage a un producto con pagos reales, base de datos con seguridad a nivel de fila, y presencia en Google Play.</p>
+
+  <div class="meta-strip">
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Full-stack &amp; arquitectura</span></div>
+    <div class="meta-cell"><span class="k">Mercado</span><span class="v">Chile / LatAm</span></div>
+    <div class="meta-cell"><span class="k">Frontend</span><span class="v">React · TypeScript · Vite</span></div>
+    <div class="meta-cell"><span class="k">Backend</span><span class="v">Node · Express · Postgres</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>El punto de partida</h2></div>
+    <p>MEMORA nació como una aplicación funcional pero fundamentalmente frágil: usuarios, memoriales, fotografías y transacciones vivían enteramente en el <code>localStorage</code> del navegador de cada visitante. Sin base de datos compartida, sin autenticación real, y sin ningún registro autoritativo de qué pagos se habían confirmado. El rediseño de la plataforma partió de esa pregunta incómoda: ¿qué se rompe el día que llega el primer cliente real?</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Arquitectura de datos</h2></div>
+    <p>Migración completa a <strong>PostgreSQL vía Supabase</strong>, con autenticación, storage de archivos y seguridad a nivel de fila (RLS) reemplazando lo que antes era, en el mejor de los casos, una validación de confianza en el cliente.</p>
+    <p>El modelo separa deliberadamente lo que un usuario puede editar de sí mismo (<code>profiles</code>) de lo que solo el servidor puede escribir (<code>account_entitlements</code>: rol, plan, estado de suscripción) — una frontera que impide, a nivel de base de datos y no solo de código, que una cuenta se autoasigne un plan pagado o privilegios de administrador.</p>
+    <div class="pull">"La protección real no es la que el formulario no deja enviar — es la que la base de datos rechaza aunque se lo pidan directamente."</div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Integraciones</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Pagos (x3 pasarelas)</h3>
+        <p>Flow (Webpay/Redcompra), Mercado Pago y PayPal — confirmación de pago vía webhook con verificación de firma HMAC y activación de plan idempotente.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>IA con failover</h3>
+        <p>Redacción asistida de biografías con conmutación automática entre Google Gemini y Groq (Llama / GPT-OSS) cuando el proveedor principal falla.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Correo transaccional</h3>
+        <p>Resend con dominio propio verificado (DNS/DKIM) para recibos de pago, contacto y flujos de moderación con enlaces de un clic firmados.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Distribución Android</h3>
+        <p>Empaquetado como Trusted Web Activity (Bubblewrap) con Digital Asset Links configurados para publicación en Google Play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Caso destacado — el bug de RLS</h2></div>
+    <p>Un cliente real, con plan pagado, no podía crear su primer memorial. El error: <code>new row violates row-level security policy</code>. Tres teorías razonables —sesión expirada, desincronización de identidad, política desactualizada— fueron descartadas una por una con pruebas aisladas directamente contra la base de datos en producción, no con suposiciones.</p>
+
+    <div class="deepdive">
+      <span class="tag">Bitácora de diagnóstico</span>
+      <h3>Por qué INSERT + RETURNING fallaba y UPDATE no</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">INSERT ... RETURNING → 403 · UPDATE ... RETURNING → 200 (misma condición de dueño)</span></div>
+        <div class="trace-line"><span class="lbl">Descartado</span><span class="val">auth.uid() correcto (verificado con SELECT/UPDATE reales) · política idéntica a la migración · sin triggers ocultos</span></div>
+        <div class="trace-line"><span class="lbl">Causa raíz</span><span class="val">Postgres exige una verificación de política SELECT independiente para el RETURNING de un INSERT — ausente en UPDATE, que reutiliza el chequeo ya hecho</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Insertar sin encadenar .select(); leer la fila en una request separada, ya confirmada</span></div>
+      </div>
+      <p>El hallazgo se confirmó con pruebas en vivo, no en teoría: cuentas de prueba desechables, comparación directa de logs de Postgres, y una repetición del mismo INSERT sin el <code>.select()</code> encadenado — que funcionó de inmediato. El mismo patrón se auditó en el resto de las tablas antes de dar el caso por cerrado.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Búsqueda &amp; descubrimiento</h2></div>
+    <p>Buscador público de memoriales vía función RPC en Postgres con <code>unaccent()</code> — encontrado en pruebas que "gonzal" no calzaba con "González" bajo un <code>ILIKE</code> plano, un problema real dado lo común de los nombres con tilde en español. Sitemap dinámico y metadatos estructurados respetando los niveles de privacidad de cada memorial.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Stack técnico</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Frontend</span>
+      <div class="chips">
+        <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Backend &amp; datos</span>
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">Supabase Auth</span><span class="chip">Supabase Storage</span><span class="chip">Row-Level Security</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Integraciones</span>
+      <div class="chips">
+        <span class="chip">Flow</span><span class="chip">Mercado Pago</span><span class="chip">PayPal</span><span class="chip">Resend</span><span class="chip">Google Gemini</span><span class="chip">Groq</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Infraestructura &amp; distribución</span>
+      <div class="chips">
+        <span class="chip">Railway</span><span class="chip">Bubblewrap (TWA)</span><span class="chip">Google Play</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>MEMORA · plataforma en producción</span>
+    <a class="accent-word" href="https://memora.lat/" target="_blank" rel="noopener">memora.lat</a>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -136,7 +136,7 @@ const traducciones = {
         "banner.subtitulo": "Product Owner | Applied AI | Business Analysis",
 
         "sobremi.titulo": "About Me",
-        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Professional with experience in product management and work with multidisciplinary teams, focused on turning business needs into digital solutions. I'm currently complementing my experience with training in Artificial Intelligence and Prompt Engineering, aiming to apply these technologies to the design and evolution of products that create value for users and organizations. I'm collaborative, a continuous learner and results-oriented.",
+        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> I come from the business side —product management and functional analysis— and over the last few years I added the technical side: designing and building digital products end to end, from data architecture to integrating AI in production. I've built and maintained real platforms, with payments, authentication and database-level security, not just mockups. I complement this with training in Artificial Intelligence and Prompt Engineering, applying it where it actually adds value.",
 
         "personal.titulo": "Personal Information",
         "personal.cumpleanos": "Birthday",
@@ -150,6 +150,7 @@ const traducciones = {
         "intereses.viajar": "TRAVEL",
         "intereses.libros": "BOOKS",
         "intereses.fotos": "PHOTOS",
+        "intereses.programar": "CODING",
 
         "cv.descargar": "Download CV",
 
@@ -160,6 +161,7 @@ const traducciones = {
         "skills.ia.grupo1": "AI for Product / Development",
         "skills.ia.grupo2": "Generative AI (Video / Image)",
         "skills.ia.grupo3": "Automation",
+        "skills.ia.grupo4": "AI Integrated in Product",
 
         "curriculum.titulo": "Resume",
         "curriculum.formacion.titulo": "Education & Certifications",
@@ -185,8 +187,8 @@ const traducciones = {
         "item.e1.h4": "Telecommunications Technician",
         "item.e1.fecha": "Mar 2025 - Present",
         "item.e1.p": "Installation, maintenance and support of telecommunications services, on-site diagnosis and troubleshooting, coordination with internal teams and tracking of requirements through management tools.",
-        "item.e2.fecha": "2024 - Present",
-        "item.e2.p": "Scope and user experience definition for AI-driven digital products (UniVerso693: 24/7 conversational agents) and end-to-end development of corporate websites (MELSA Real Estate Management), plus requirements gathering with clients for brand identity and digital presence, applying generative AI and automation with n8n.",
+        "item.e2.fecha": "2021 - Present",
+        "item.e2.p": "Multiple independent projects: scope and user experience definition for AI-driven digital products with 24/7 conversational agents, end-to-end development of corporate websites with catalog and personalized advisory, plus requirements gathering with clients for brand identity and digital presence, applying generative AI and automation with n8n.",
         "item.e3.h4": "Functional Analyst (Product Owner functions)",
         "item.e3.p": "Requirements gathering and analysis with stakeholders, backlog management and prioritization in coordination with the development team, definition of user stories and acceptance criteria, tracking via Jira and participation in agile ceremonies (Scrum).",
         "item.e4.h4": "Regional Manager",
@@ -198,6 +200,10 @@ const traducciones = {
         "portfolio.p1": "24/7 AI Agents — AI consulting landing page with interactive demos and ROI calculator.",
         "portfolio.github": "View on GitHub",
         "portfolio.p2": "Real Estate Management — Corporate website with property catalog and personalized advisory.",
+        "portfolio.p3": "Digital memorials — Life legacies with photos, videos and family stories, forever.",
+        "portfolio.p4": "Social network for pets — Feed, reels, real-time rescue alerts and digital health passport.",
+        "portfolio.sitio": "View site",
+        "portfolio.caso": "View case study",
         "portfolio.titulo2": "HIGHLIGHTED EXPERIENCE",
 
         "logro.h1": "Backlog Management",
@@ -206,12 +212,12 @@ const traducciones = {
         "logro.p2": "Requirements gathering and analysis with business areas and technical teams.",
         "logro.h3t": "Agile Methodologies",
         "logro.p3": "Active participation in Scrum ceremonies and continuous product improvement.",
-        "logro.h4t": "Commercial Leadership",
-        "logro.p4": "Regional Manager at Sanitex Chile: leadership of sales teams and objective fulfillment.",
-        "logro.h5t": "Operations Management",
-        "logro.p5": "Branch Manager at Rosselot: fleet coordination and compliance with mining sector regulations.",
-        "logro.h6t": "AI Applied to Product",
-        "logro.p6": "Training in Artificial Intelligence and Prompt Engineering applied to product design.",
+        "logro.h4t": "Data Security &amp; Architecture",
+        "logro.p4": "Diagnosis and resolution of a critical Row-Level Security bug in production, validated with real tests against the database.",
+        "logro.h5t": "Payment &amp; AI Integrations",
+        "logro.p5": "Implementation of multiple payment gateways and AI-assisted copywriting with automatic failover between providers.",
+        "logro.h6t": "Conversion Tools",
+        "logro.p6": "Interactive audits, ROI calculators and financial simulators to turn visitors into qualified leads.",
 
         "contacto.titulo": "CONTACT",
         "contacto.nombre": "Your Name",
