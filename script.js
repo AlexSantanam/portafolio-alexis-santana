@@ -198,7 +198,6 @@ const traducciones = {
 
         "portfolio.titulo1": "CURRENT PROJECTS",
         "portfolio.p1": "24/7 AI Agents — AI consulting landing page with interactive demos and ROI calculator.",
-        "portfolio.github": "View on GitHub",
         "portfolio.p2": "Real Estate Management — Corporate website with property catalog and personalized advisory.",
         "portfolio.p3": "Digital memorials — Life legacies with photos, videos and family stories, forever.",
         "portfolio.p4": "Social network for pets — Feed, reels, real-time rescue alerts and digital health passport.",

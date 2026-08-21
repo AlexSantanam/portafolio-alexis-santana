@@ -59,6 +59,8 @@
   footer .accent-word{ color:var(--accent); font-weight:600; }
   footer a{ text-decoration:none; }
   code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+  .logo-proyecto{ height:56px; width:auto; max-width:220px; object-fit:contain; display:block; margin-bottom:1.2rem; border-radius:8px; transition:opacity .2s; }
+  .logo-proyecto:hover{ opacity:.8; }
 </style>
 </head>
 <body>
@@ -69,6 +71,9 @@
 
 <div class="wrap">
 
+  <a href="https://melsa-psi.vercel.app/" target="_blank" rel="noopener">
+    <img class="logo-proyecto" src="img/logo-melsa.jpg" alt="Logo MELSA — Ir al sitio">
+  </a>
   <span class="eyebrow">Caso de estudio · sitio corporativo inmobiliario</span>
   <h1 class="title">MELSA</h1>
   <p class="dek">Sitio corporativo premium para una inmobiliaria, con catálogo de propiedades y proyectos, simulador financiero de crédito y plusvalía, y agendamiento de asesoría personalizada con un asesor o proyecto preseleccionado.</p>
@@ -127,7 +132,7 @@
 
   <footer>
     <span>MELSA · gestión inmobiliaria</span>
-    <span class="accent-word">Sitio corporativo</span>
+    <a class="accent-word" href="https://melsa-psi.vercel.app/" target="_blank" rel="noopener">melsa-psi.vercel.app</a>
   </footer>
 
 </div>
