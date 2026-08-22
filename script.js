@@ -201,6 +201,7 @@ const traducciones = {
         "portfolio.p2": "Real Estate Management — Corporate website with property catalog and personalized advisory.",
         "portfolio.p3": "Digital memorials — Life legacies with photos, videos and family stories, forever.",
         "portfolio.p4": "Social network for pets — Feed, reels, real-time rescue alerts and digital health passport.",
+        "portfolio.enDesarrollo": "Project in development",
         "portfolio.sitio": "View site",
         "portfolio.caso": "View case study",
         "portfolio.titulo2": "HIGHLIGHTED EXPERIENCE",

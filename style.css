@@ -552,15 +552,15 @@ html{
     padding: 20px 0;
 }
 .portfolio .galeria{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 720px;
+    margin: 0 auto;
 }
 .portfolio .galeria .proyecto{
     position: relative;
-    max-width: 340px;
     height: fit-content;
-    margin: 10px;
     cursor: pointer;
 }
 .portfolio .galeria .proyecto img{
@@ -569,6 +569,10 @@ html{
     display: block;
     object-fit: contain;
     background-color: #1e2326;
+    padding: 28px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
 }
 .portfolio .galeria .proyecto .overlay{
     position: absolute;
@@ -595,6 +599,17 @@ html{
     font-size: 14px;
     letter-spacing: normal;
     line-height: 20px;
+}
+.portfolio .galeria .proyecto .overlay .badge-estado{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 16px;
+    border: 1px dashed rgba(255,255,255,.6);
+    border-radius: 20px;
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    letter-spacing: normal;
+    font-style: italic;
 }
 .portfolio .galeria .proyecto .overlay a{
     display: inline-block;
@@ -875,10 +890,7 @@ footer .arriba{
     }
 
     .portfolio .galeria{
-        display: block;
-        width: 100%;
-    }
-    .portfolio .galeria .proyecto{
+        grid-template-columns: 1fr;
         max-width: 100%;
     }
     .portfolio .galeria .proyecto img{
