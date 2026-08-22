@@ -487,15 +487,19 @@
             <div class="fila">
                 <!-- Formulario -->
                 <div class="col">
-                    <input type="text" placeholder="Tú Nombre" data-i18n-placeholder="contacto.nombre">
-                    <input type="text" placeholder="Número telefónico" data-i18n-placeholder="contacto.telefono">
-                    <input type="text" placeholder="Dirección de correo" data-i18n-placeholder="contacto.correo">
-                    <input type="text" placeholder="Tema" data-i18n-placeholder="contacto.tema">
-                    <textarea name="" id="" cols="30" rows="10" placeholder="Mensaje" data-i18n-placeholder="contacto.mensaje"></textarea>
-                    <button>
-                        <span data-i18n="contacto.enviar">Enviar Mensaje</span><i class="fa-solid fa-paper-plane"></i>
-                        <span class="overlay"></span>
-                    </button>
+                    <form id="formContacto" action="https://formspree.io/f/mljrvnvw" method="POST">
+                        <input type="text" name="nombre" placeholder="Tú Nombre" data-i18n-placeholder="contacto.nombre" required>
+                        <input type="tel" name="telefono" placeholder="Número telefónico" data-i18n-placeholder="contacto.telefono">
+                        <input type="email" name="email" placeholder="Dirección de correo" data-i18n-placeholder="contacto.correo" required>
+                        <input type="text" name="tema" placeholder="Tema" data-i18n-placeholder="contacto.tema">
+                        <textarea name="mensaje" cols="30" rows="10" placeholder="Mensaje" data-i18n-placeholder="contacto.mensaje" required></textarea>
+                        <input type="text" name="_gotcha" style="display:none">
+                        <button type="submit">
+                            <span data-i18n="contacto.enviar">Enviar Mensaje</span><i class="fa-solid fa-paper-plane"></i>
+                            <span class="overlay"></span>
+                        </button>
+                        <p id="mensajeContacto" class="mensaje-contacto"></p>
+                    </form>
                 </div>
                 <!-- Mapa -->
                 <div class="col">

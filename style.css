@@ -722,6 +722,14 @@ html{
     color: #fff;
     font-size: 18px;
 }
+.mensaje-contacto{
+    margin-top: 15px;
+    font-size: 14px;
+    min-height: 18px;
+}
+.mensaje-contacto.enviando{ color: #ccc; }
+.mensaje-contacto.exito{ color: #1CB698; font-weight: bold; }
+.mensaje-contacto.fallo{ color: #e05555; font-weight: bold; }
 .contacto button{
     cursor: pointer;
     background-color: transparent;

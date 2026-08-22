@@ -264,8 +264,52 @@ function cambiarIdioma(idioma){
     localStorage.setItem("idiomaPortafolio", idioma);
 }
 
+//Envio del formulario de contacto via Formspree, sin recargar la pagina
+function inicializarFormularioContacto(){
+    const form = document.getElementById("formContacto");
+    const mensaje = document.getElementById("mensajeContacto");
+    if(!form || !mensaje) return;
+
+    const idioma = function(){ return document.documentElement.lang === "en" ? "en" : "es"; };
+    const textos = {
+        es: { enviando: "Enviando...", ok: "¡Mensaje enviado! Te responderé pronto.", error: "No se pudo enviar. Intenta de nuevo o escríbeme directo a alexis.s.m@gmail.com" },
+        en: { enviando: "Sending...", ok: "Message sent! I'll get back to you soon.", error: "Couldn't send it. Try again or email me directly at alexis.s.m@gmail.com" }
+    };
+
+    form.addEventListener("submit", function(evento){
+        evento.preventDefault();
+        const boton = form.querySelector("button[type=submit]");
+        const t = textos[idioma()];
+
+        mensaje.textContent = t.enviando;
+        mensaje.className = "mensaje-contacto enviando";
+        boton.disabled = true;
+
+        fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+        }).then(function(respuesta){
+            if(respuesta.ok){
+                mensaje.textContent = t.ok;
+                mensaje.className = "mensaje-contacto exito";
+                form.reset();
+            }else{
+                mensaje.textContent = t.error;
+                mensaje.className = "mensaje-contacto fallo";
+            }
+        }).catch(function(){
+            mensaje.textContent = t.error;
+            mensaje.className = "mensaje-contacto fallo";
+        }).finally(function(){
+            boton.disabled = false;
+        });
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function(){
     inicializarI18n();
+    inicializarFormularioContacto();
     document.querySelectorAll(".lang-btn").forEach(function(btn){
         btn.addEventListener("click", function(){
             cambiarIdioma(btn.dataset.lang);
