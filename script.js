@@ -133,7 +133,7 @@ const traducciones = {
         "nav.portfolio": "PORTFOLIO",
         "nav.contacto": "CONTACT",
 
-        "banner.subtitulo": "Product Owner | Full-Stack &amp; Applied AI | Business Analysis",
+        "banner.subtitulo": "AI Systems Orchestrator | Full-Stack Developer | Product Owner",
 
         "sobremi.titulo": "About Me",
         "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Full-stack developer specialized in orchestrating AI systems in production: I design and implement multi-provider integrations (Google Gemini, Groq, Claude) with automatic failover architectures to ensure service continuity, and automate business workflows with n8n. I come from the business side —product management and functional analysis— which lets me translate real needs into applied AI solutions and communicate them clearly to non-technical teams. I've built and maintained real platforms, with payments, authentication and database-level security, not just demos.",
