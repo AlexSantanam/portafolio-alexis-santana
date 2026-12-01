@@ -99,7 +99,7 @@
     <div class="meta-cell"><span class="k">Rol</span><span class="v">Diseño, arquitectura y desarrollo</span></div>
     <div class="meta-cell"><span class="k">Tipo</span><span class="v">Agente de voz de escritorio</span></div>
     <div class="meta-cell"><span class="k">Código propio</span><span class="v">~4.400 líneas de Python</span></div>
-    <div class="meta-cell"><span class="k">Modelos</span><span class="v">Groq (Llama, Whisper) · Gemini</span></div>
+    <div class="meta-cell"><span class="k">Modelos</span><span class="v">Groq (Qwen, Whisper) · Gemini · Ollama</span></div>
   </div>
 
   <section>
@@ -134,7 +134,7 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
       <div class="step"><span class="n">2</span><div><h4>Reconocimiento biométrico de voz</h4><p>Un módulo propio registra la voz de Alex y la usa para distinguirla de otras voces de la sala, con modo de aislamiento activable por comando.</p></div></div>
       <div class="step"><span class="n">3</span><div><h4>Transcripción con Whisper</h4><p>Whisper Large v3 Turbo vía Groq, con rotación entre varias claves de API para no cortar la conversación por límites de uso.</p></div></div>
       <div class="step"><span class="n">4</span><div><h4>Razonamiento y herramientas</h4><p>El modelo decide si responder o ejecutar alguna de sus 23 herramientas (leer código, abrir un proyecto, buscar en internet, ver la pantalla), con contexto recuperado de la memoria RAG.</p></div></div>
-      <div class="step"><span class="n">5</span><div><h4>Síntesis por oraciones en streaming</h4><p>La respuesta se corta por oraciones a medida que llegan los tokens: mientras suena la oración N, la N+1 ya se está sintetizando en paralelo. Voz local con Piper (español rioplatense), con ElevenLabs como opción.</p></div></div>
+      <div class="step"><span class="n">5</span><div><h4>Síntesis por oraciones en streaming</h4><p>La respuesta se corta por oraciones a medida que llegan los tokens: mientras suena la oración N, la N+1 ya se está sintetizando en paralelo. Voz principal en español chileno (es-CL-CatalinaNeural), con ElevenLabs y Piper local como respaldo.</p></div></div>
       <div class="step"><span class="n">6</span><div><h4>Interrupción natural (barge-in)</h4><p>Se le puede hablar encima mientras responde y se detiene, sin que su propia voz saliendo por los parlantes la interrumpa a sí misma.</p></div></div>
     </div>
   </section>
@@ -147,8 +147,8 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
         <p>Embeddings con FastEmbed (BAAI/bge-small-en-v1.5) en una base vectorial propia sobre SQLite. Guarda hechos y decisiones y los recupera por similitud coseno antes de responder.</p>
       </div>
       <div class="card">
-        <h3><span class="dot amber"></span>Orquestación con 3 niveles de failover</h3>
-        <p>Rotación entre múltiples claves de Groq, cambio automático de modelo ante límites de tasa (429/413) y respaldo final a Google Gemini 2.0 Flash.</p>
+        <h3><span class="dot amber"></span>Orquestación con 4 niveles de failover</h3>
+        <p>Qwen 3.8 27B en Groq como modelo principal, rotación entre claves y modelos (gpt-oss-120b / 20b) ante límites de tasa, respaldo en Google Gemini 2.0 Flash y, si todo falla, un modelo local en Ollama que funciona 100% offline.</p>
       </div>
       <div class="card">
         <h3><span class="dot teal"></span>Visión</h3>
@@ -203,7 +203,7 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
         <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Esperar la respuesta completa antes de hablar generaba silencios largos</span></div>
         <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Streaming de tokens a síntesis por oraciones, pre-sintetizando la siguiente mientras suena la actual</span></div>
         <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Límites de tasa (429) de Groq cortaban conversaciones en uso intensivo</span></div>
-        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Rotación de claves, cambio de modelo y respaldo final a Gemini, sin intervención manual</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Rotación de claves, cambio de modelo, respaldo en Gemini y último recurso local en Ollama, sin intervención manual</span></div>
         <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Claves de API escritas directamente en el código fuente</span></div>
         <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Migración a variables de entorno y revisión del repositorio para descartar otras claves expuestas</span></div>
       </div>
@@ -215,7 +215,7 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
     <div class="section-head"><span class="num">07</span><h2>Stack técnico</h2></div>
     <div class="stack-group">
       <span class="lbl">Modelos</span>
-      <div class="chips"><span class="chip">Groq API</span><span class="chip">Llama 4 Scout / Maverick</span><span class="chip">Whisper Large v3 Turbo</span><span class="chip">Google Gemini 2.0 Flash</span><span class="chip">Flux</span></div>
+      <div class="chips"><span class="chip">Groq API</span><span class="chip">Qwen 3.8 27B</span><span class="chip">gpt-oss-120b / 20b</span><span class="chip">Llama 4 Scout / Maverick (visión)</span><span class="chip">Whisper Large v3 Turbo</span><span class="chip">Google Gemini 2.0 Flash</span><span class="chip">Ollama (local)</span><span class="chip">Flux</span></div>
     </div>
     <div class="stack-group">
       <span class="lbl">Memoria y datos</span>
@@ -223,7 +223,7 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
     </div>
     <div class="stack-group">
       <span class="lbl">Voz y escritorio</span>
-      <div class="chips"><span class="chip">Python</span><span class="chip">Piper TTS</span><span class="chip">ElevenLabs</span><span class="chip">sounddevice</span><span class="chip">pywebview</span><span class="chip">Playwright</span></div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Edge TTS (es-CL)</span><span class="chip">Piper TTS</span><span class="chip">ElevenLabs</span><span class="chip">sounddevice</span><span class="chip">pywebview</span><span class="chip">Playwright</span></div>
     </div>
     <div class="stack-group">
       <span class="lbl">Base</span>
@@ -236,7 +236,7 @@ SOUL.md                            Persona, reglas de voz y prioridades de negoc
     <div class="grid">
       <div class="card"><h3>~4.400</h3><p>Líneas de Python propias en la capa de Catalina.</p></div>
       <div class="card"><h3>23</h3><p>Herramientas que el modelo puede ejecutar por voz.</p></div>
-      <div class="card"><h3>3 niveles</h3><p>De failover entre claves, modelos y proveedores.</p></div>
+      <div class="card"><h3>4 niveles</h3><p>De failover, hasta un modelo local que funciona sin internet.</p></div>
       <div class="card"><h3>26+</h3><p>Proyectos de Uni-Verso693 accesibles desde su contexto.</p></div>
     </div>
     <p class="note"><strong>Sobre la demo:</strong> Catalina corre en local, con acceso al sistema de archivos y a herramientas del escritorio, por lo que no se publica como demo abierta. Puedo mostrarla funcionando en una entrevista o videollamada.</p>
