@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zokify — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio: SaaS multi-tenant de punto de venta, carta digital QR y pantalla de cocina para comercio local, construido para que el negocio se quede con el 100% de cada venta.">
+<link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
+    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E;
+    --code-bg:#0B0F0E; --code-ink:#CFE6DE;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color: var(--accent); }
+
+  .volver{
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ground);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 1.5rem;
+  }
+  .volver a{
+    display:inline-flex; align-items:center; gap:8px;
+    color: var(--ink-soft); text-decoration:none; font-size: 0.9rem;
+    transition: color .2s;
+  }
+  .volver a:hover{ color: var(--accent); }
+
+  .wrap{ max-width:780px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1.25rem 4rem; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.2rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.1rem; color:var(--ink-soft); max-width:62ch; margin:0 0 2.2rem; text-wrap:balance; }
+
+  .meta-strip{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem;
+  }
+  .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
+  .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
+  .meta-cell .v{ font-size:.92rem; font-weight:500; }
+
+  section{ margin-bottom:3.4rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
+  .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
+  .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
+  section > p{ max-width:66ch; color:var(--ink); }
+  section > p + p{ margin-top:.9rem; }
+
+  .pull{
+    font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft);
+    border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:56ch;
+  }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
+  .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
+  .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.teal{ background:var(--accent); }
+  .dot.amber{ background:var(--amber); }
+
+  .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem 1.8rem 1.9rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
+  .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
+  .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
+  .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
+
+  .stack-group{ margin-bottom:1.3rem; }
+  .stack-group:last-child{ margin-bottom:0; }
+  .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:.78rem; background:var(--surface); border:1px solid var(--line); color:var(--ink); padding:.35rem .7rem; border-radius:7px; }
+
+  footer{ margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  footer .accent-word{ color:var(--accent); font-weight:600; }
+  footer a{ text-decoration:none; }
+
+  code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+  .logo-proyecto{ height:56px; width:auto; max-width:220px; object-fit:contain; display:block; margin-bottom:1.2rem; border-radius:8px; transition:opacity .2s; }
+  .logo-proyecto:hover{ opacity:.8; }
+</style>
+</head>
+<body>
+
+<div class="volver">
+  <a href="index.html#portfolio">&larr; Volver al portafolio</a>
+</div>
+
+<div class="wrap">
+
+  <a href="https://zokify.app/" target="_blank" rel="noopener">
+    <img class="logo-proyecto" src="img/logo-zokify-oficial-crop.jpg" alt="Logo Zokify — Ir al sitio" style="background-color:#fff; padding:8px; border-radius:8px;">
+  </a>
+  <span class="eyebrow">Caso de estudio · SaaS multi-tenant para comercio local</span>
+  <h1 class="title">Zokify</h1>
+  <p class="dek">Sistema operativo para restaurantes, botillerías y comercios de barrio: punto de venta, carta digital con QR y pantalla de cocina en un solo lugar, pensado desde el día uno para que el negocio se quede con el 100% de cada venta — sin comisión por pedido.</p>
+
+  <div class="meta-strip">
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Full-stack &amp; arquitectura</span></div>
+    <div class="meta-cell"><span class="k">Mercado</span><span class="v">Chile</span></div>
+    <div class="meta-cell"><span class="k">Frontend</span><span class="v">JavaScript · Tailwind CSS</span></div>
+    <div class="meta-cell"><span class="k">Backend</span><span class="v">Vercel Functions · Firebase</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>El objetivo</h2></div>
+    <p>Las plataformas de pedidos dominantes en Chile cobran una comisión por cada venta que un negocio recibe, incluso cuando esa venta viene de su propia carta con QR en una mesa. Zokify nace para resolver exactamente eso: un sistema que un restaurante, botillería o local de barrio opera como propio —con su marca, su carta y sus clientes— sin ceder un porcentaje de cada pedido a un intermediario.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Arquitectura multi-tenant</h2></div>
+    <p>Cada negocio vive aislado dentro de una sola base de datos compartida: catálogo, pedidos, clientes e integraciones cuelgan todos de <code>restaurantes/{id}</code> en Firestore. Esa frontera no es solo una convención de nombres de colección — está reforzada con reglas de seguridad de Firestore auditadas contra lecturas y escrituras no autorizadas, que impiden que un negocio acceda a los datos de otro aunque conozca su identificador.</p>
+    <div class="pull">"La diferencia entre un sistema multi-tenant real y uno que solo lo parece es si la base de datos —y no solo el código— es la que impide cruzar la frontera entre negocios."</div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Punto de venta, carta QR y cocina — en vivo</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>POS táctil</h3>
+        <p>Toma de pedidos rápida en mostrador o mesa, con control de stock, descuentos y múltiples medios de pago.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Carta digital con QR</h3>
+        <p>El cliente escanea el QR de su mesa o entra desde el link del local, arma su pedido y lo envía directo a cocina sin intermediarios.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Pantalla de cocina (KDS)</h3>
+        <p>Cada pedido nuevo aparece al instante en <code>cocina.html</code>, con alerta sonora y flujo de estados (nuevo → en cocina → listo → despachado).</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Todo sincronizado, sin recargar</h3>
+        <p>POS, carta y cocina escuchan los mismos documentos de Firestore vía <code>onSnapshot</code>: un pedido nuevo llega en vivo a los tres, sin polling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Caso destacado — un pedido no es solo "una mesa"</h2></div>
+    <p>La carta digital nació pensada para el QR de mesa, y eso se filtró en un supuesto que no se sostenía: un cliente que entraba por el link general del local (compartido por WhatsApp o Instagram, sin escanear ningún QR) igual arrancaba en modo "ya estás sentado en la mesa 7", con medios de pago y flujo pensados para alguien físicamente en el local.</p>
+
+    <div class="deepdive">
+      <span class="tag">Rediseño del flujo de pedido</span>
+      <h3>De "asumir mesa por defecto" a tres modos reales</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">El link general del local heredaba el flujo de mesa aunque el cliente nunca escaneó un QR físico</span></div>
+        <div class="trace-line"><span class="lbl">Causa raíz</span><span class="val">El sistema solo distinguía 2 modos (mesa / delivery) y por defecto asumía "mesa" sin verificar si la visita venía de un QR real</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Detección explícita de <code>?mesa=</code> en la URL · 3 modos reales (En el Local / Para Llevar / A Domicilio) · mapa con pin manual (Leaflet + OpenStreetMap, sin costo de API) para fijar la dirección de entrega</span></div>
+        <div class="trace-line"><span class="lbl">Respaldo</span><span class="val">Mensaje de WhatsApp armado antes de limpiar el carrito y enviado con una acción explícita del cliente, en vez de un popup automático que el navegador termina bloqueando</span></div>
+      </div>
+      <p>No era solo un detalle de interfaz: un pedido mal etiquetado como "mesa" cuando en realidad era a domicilio generaba direcciones vacías, totales sin costo de despacho y conversaciones confusas por WhatsApp entre el local y el cliente. Corregir el supuesto de origen —QR real versus link general— resolvió el problema en la raíz, no en el síntoma.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Integraciones</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Google Business Profile</h3>
+        <p>OAuth2 multi-tenant: cada negocio conecta su propia cuenta de Google y sus tokens quedan aislados dentro de su propio documento, no en una credencial compartida.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Catálogo global de código de barras</h3>
+        <p>Escaneo con la cámara usando la Barcode Detection API nativa del navegador, cruzado contra Open Food Facts y un catálogo comunitario propio, con auto-migración de categorías y productos al catálogo oficial de cada rubro.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Planes y pagos</h3>
+        <p>Activación de suscripción de pago vía función serverless en Vercel, sin depender de un backend propio corriendo 24/7.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>CRM &amp; WhatsApp directo</h3>
+        <p>Ficha de cliente automática en cada pedido con datos de contacto, y WhatsApp como canal de comunicación directa entre local y cliente, sin intermediarios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Stack técnico</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Frontend</span>
+      <div class="chips">
+        <span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">Leaflet</span><span class="chip">OpenStreetMap</span><span class="chip">QRious</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Backend &amp; datos</span>
+      <div class="chips">
+        <span class="chip">Vercel Serverless Functions</span><span class="chip">TypeScript</span><span class="chip">Firebase Firestore</span><span class="chip">Firebase Auth</span><span class="chip">Firestore Security Rules</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Integraciones</span>
+      <div class="chips">
+        <span class="chip">Google Business Profile API</span><span class="chip">Open Food Facts</span><span class="chip">Barcode Detection API</span><span class="chip">WhatsApp</span><span class="chip">Meta Pixel</span>
+      </div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Testing &amp; calidad</span>
+      <div class="chips">
+        <span class="chip">Firebase Emulator</span><span class="chip">Playwright</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Zokify · software de gestión para comercio local</span>
+    <a class="accent-word" href="https://zokify.app/" target="_blank" rel="noopener">zokify.app</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
