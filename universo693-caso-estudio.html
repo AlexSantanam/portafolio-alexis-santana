@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UniVerso693 — Caso de Estudio | Alexis Santana</title>
-<meta name="description" content="Caso de estudio: landing de consultoría de IA con auditoría interactiva, calculadora de ROI y agendamiento, construida para UniVerso693.">
+<title>Uni-Verso693 — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio: Uni-Verso693, la plataforma central del negocio. Sitio bilingüe con SEO prerenderizado, embudo de auditorías con IA, agentes en web y WhatsApp, pagos, facturación electrónica y un workspace interno de ventas y consultoría.">
 <link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <style>
   :root{
     --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
-    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E;
+    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E; --violet:#A87BFF;
     --code-bg:#0B0F0E; --code-ink:#CFE6DE;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
   }
@@ -26,35 +26,44 @@
   .volver{ position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); padding: 16px 1.5rem; }
   .volver a{ display:inline-flex; align-items:center; gap:8px; color: var(--ink-soft); text-decoration:none; font-size: 0.9rem; transition: color .2s; }
   .volver a:hover{ color: var(--accent); }
-  .wrap{ max-width:780px; margin:0 auto; padding:4rem 1.5rem 6rem; }
-  @media (max-width:640px){ .wrap{ padding:2.5rem 1.25rem 4rem; } }
-  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem; }
+  .wrap{ max-width:820px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1rem 4rem; } }
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem; flex-wrap:wrap; }
   .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
-  h1.title{ font-size:clamp(2.2rem,5.5vw,3.2rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
-  .dek{ font-size:1.1rem; color:var(--ink-soft); max-width:62ch; margin:0 0 2.2rem; text-wrap:balance; }
-  .meta-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem; }
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.4rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.12rem; color:var(--ink-soft); max-width:64ch; margin:0 0 2.2rem; text-wrap:balance; }
+  .meta-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem; }
   .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
   .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
   .meta-cell .v{ font-size:.92rem; font-weight:500; }
-  section{ margin-bottom:3.4rem; }
+  section{ margin-bottom:3.6rem; }
   .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
   .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
   .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
-  section > p{ max-width:66ch; color:var(--ink); }
+  section > p{ max-width:68ch; color:var(--ink); }
   section > p + p{ margin-top:.9rem; }
-  .pull{ font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft); border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:56ch; }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .pull{ font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.22rem; color:var(--ink-soft); border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:58ch; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.9rem; margin-top:1.3rem; }
   .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
   .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
   .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .card .big{ font-size:1.6rem; font-weight:700; letter-spacing:-.01em; margin:0 0 .2rem; color:var(--ink); }
   .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
   .dot.teal{ background:var(--accent); }
   .dot.amber{ background:var(--amber); }
+  .dot.violet{ background:var(--violet); }
   .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem 1.8rem 1.9rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  @media (max-width:640px){ .deepdive{ padding:1.3rem 1.1rem; } }
   .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
   .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
   .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
   .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
   .stack-group{ margin-bottom:1.3rem; }
   .stack-group:last-child{ margin-bottom:0; }
   .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
@@ -64,8 +73,35 @@
   footer .accent-word{ color:var(--accent); font-weight:600; }
   footer a{ text-decoration:none; }
   code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
-  .logo-proyecto{ height:56px; width:auto; max-width:220px; object-fit:contain; display:block; margin-bottom:1.2rem; border-radius:10px; overflow:hidden; transition:opacity .2s; }
-  .logo-proyecto:hover{ opacity:.8; }
+  .logo-proyecto{ height:84px; width:84px; object-fit:cover; display:block; margin-bottom:1.2rem; border-radius:16px; background:#000; }
+  pre.tree{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:1.2rem 1.4rem; overflow-x:auto; font-family:"IBM Plex Mono",monospace; font-size:.76rem; line-height:1.6; margin-top:1rem; }
+  .flow{ display:flex; flex-direction:column; margin-top:1.3rem; }
+  .step{ display:grid; grid-template-columns:2.4rem 1fr; gap:.9rem; position:relative; padding-bottom:1.2rem; }
+  .step:not(:last-child)::before{ content:""; position:absolute; left:1.15rem; top:2.3rem; bottom:0; width:1px; background:var(--line); }
+  .step .n{ width:2.4rem; height:2.4rem; border-radius:50%; background:var(--surface); border:1px solid var(--accent); color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:.78rem; display:flex; align-items:center; justify-content:center; }
+  .step h4{ margin:.3rem 0 .2rem; font-size:.97rem; font-weight:600; display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; }
+  .step h4 .price{ font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--amber); font-weight:500; }
+  .step p{ margin:0; font-size:.88rem; color:var(--ink-soft); max-width:62ch; }
+  /* ecosistema */
+  .eco{ margin-top:1.4rem; display:grid; gap:.9rem; }
+  .eco-core{ background:linear-gradient(135deg, rgba(168,123,255,.16), rgba(28,182,152,.10)); border:1px solid rgba(168,123,255,.45); border-radius:14px; padding:1.3rem 1.4rem; display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:center; }
+  .eco-core img{ width:58px; height:58px; border-radius:12px; object-fit:cover; background:#000; }
+  .eco-core h3{ margin:0 0 .2rem; font-size:1.05rem; }
+  .eco-core p{ margin:0; font-size:.88rem; color:var(--ink-soft); }
+  .eco-layers{ display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; }
+  @media (max-width:720px){ .eco-layers{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:460px){ .eco-layers{ grid-template-columns:1fr; } }
+  .eco-layer{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.1rem; }
+  .eco-layer .k{ font-family:"IBM Plex Mono",monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--violet); display:block; margin-bottom:.35rem; }
+  .eco-layer p{ margin:0; font-size:.84rem; color:var(--ink-soft); }
+  .eco-layer strong{ color:var(--ink); font-weight:600; }
+  .note{ font-size:.85rem; color:var(--ink-soft); border:1px dashed var(--line); border-radius:10px; padding:.9rem 1.1rem; margin-top:1.2rem; max-width:68ch; }
+  .note strong{ color:var(--ink); }
+  table.scores{ width:100%; border-collapse:collapse; margin-top:1.1rem; font-size:.86rem; }
+  table.scores th, table.scores td{ text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.scores th{ font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); font-weight:500; }
+  table.scores td:first-child{ font-weight:600; white-space:nowrap; }
+  table.scores td:last-child{ color:var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -77,54 +113,245 @@
 <div class="wrap">
 
   <a href="https://universo693.com/" target="_blank" rel="noopener">
-    <img class="logo-proyecto" src="img/logo-universo693-oficial.jpg" alt="Logo UniVerso693 — Ir al sitio" style="background-color:#000; padding:8px; border-radius:8px;">
+    <img class="logo-proyecto" src="img/logo-universo693-oficial.jpg" alt="Logo Uni-Verso693 — Ir al sitio">
   </a>
-  <span class="eyebrow">Caso de estudio · landing de consultoría IA</span>
-  <h1 class="title">UniVerso693</h1>
-  <p class="dek">Landing page de alta conversión para una consultora que construye agentes de ventas y soporte 24/7 con IA — con auditoría interactiva impulsada por IA, calculadora de ROI y agendamiento de llamadas, en español e inglés.</p>
+  <span class="eyebrow">Caso de estudio · Plataforma central del negocio · En producción — <a href="https://universo693.com/" target="_blank" rel="noopener">universo693.com</a></span>
+  <h1 class="title">Uni-Verso693</h1>
+  <p class="dek">La plataforma que hace funcionar el negocio completo: un sitio bilingüe pensado para posicionar en Google y en buscadores de IA, un embudo de auditorías con IA que convierte visitas en clientes, agentes que atienden por web y WhatsApp, cobros en dos pasarelas, facturación electrónica y un workspace interno donde se vende, se cotiza y se hace consultoría.</p>
 
   <div class="meta-strip">
-    <div class="meta-cell"><span class="k">Rol</span><span class="v">Full-stack</span></div>
-    <div class="meta-cell"><span class="k">Frontend</span><span class="v">React · TypeScript · Vite</span></div>
-    <div class="meta-cell"><span class="k">Backend</span><span class="v">Node · Express</span></div>
-    <div class="meta-cell"><span class="k">IA</span><span class="v">Google Gemini</span></div>
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Arquitectura, desarrollo full-stack y producto</span></div>
+    <div class="meta-cell"><span class="k">Código</span><span class="v">~32.000 líneas de TypeScript</span></div>
+    <div class="meta-cell"><span class="k">Infraestructura</span><span class="v">Vercel · Upstash Redis</span></div>
+    <div class="meta-cell"><span class="k">IA</span><span class="v">Groq (gpt-oss) · Claude</span></div>
   </div>
 
   <section>
-    <div class="section-head"><span class="num">01</span><h2>El objetivo</h2></div>
-    <p>Convertir visitantes fríos en llamadas agendadas, no solo en clics. La landing se estructura como un embudo: problema (tiempos de respuesta lentos que pierden prospectos) → solución (agentes de IA 24/7) → cómo funciona → oferta con ROI calculado → llamada a la acción. Cada sección está pensada para reducir la fricción hasta la auditoría gratuita.</p>
+    <div class="section-head"><span class="num">01</span><h2>La nave nodriza</h2></div>
+    <p>Uni-Verso693 no es una landing con un formulario de contacto. Es el núcleo del negocio: el lugar donde llegan los clientes, donde se los califica, donde se les vende, se les cobra y se les factura, y donde el equipo trabaja día a día. Los demás productos del ecosistema se apoyan en él.</p>
+    <p>El desafío era que todo eso viviera en un solo sistema coherente, mantenible por una persona, sin pagar una suscripción distinta por cada pieza (CRM, cotizador, chatbot, facturación, portal de clientes) y sin perder velocidad ni posicionamiento en buscadores.</p>
+    <p class="pull">Una sola base de código que es a la vez vitrina, vendedor, consultor, caja y oficina.</p>
+
+    <div class="eco">
+      <div class="eco-core">
+        <img src="img/logo-universo693-oficial.jpg" alt="">
+        <div>
+          <h3>Uni-Verso693 · núcleo</h3>
+          <p>Captación, venta, cobro, facturación y operación en una sola plataforma.</p>
+        </div>
+      </div>
+      <div class="eco-layers">
+        <div class="eco-layer"><span class="k">Capa pública</span><p><strong>Sitio y SEO:</strong> servicios, casos, 14 páginas por industria, blog bilingüe y archivos para buscadores de IA.</p></div>
+        <div class="eco-layer"><span class="k">Capa de conversión</span><p><strong>Embudo con IA:</strong> Audit 693 gratis, informe PRO pagado, diagnóstico EBS 693, demos personalizadas.</p></div>
+        <div class="eco-layer"><span class="k">Capa de atención</span><p><strong>Agentes 24/7:</strong> chat en el sitio y agente de WhatsApp con traspaso a una persona.</p></div>
+        <div class="eco-layer"><span class="k">Capa de operación</span><p><strong>Workspace /interno:</strong> leads, cotizaciones, consultoría EBS, facturación SII y bandeja de WhatsApp.</p></div>
+        <div class="eco-layer"><span class="k">Capa de clientes</span><p><strong>Portales privados:</strong> EBS interactivo, bóveda de documentos y facturas, onboarding.</p></div>
+        <div class="eco-layer"><span class="k">Ecosistema</span><p><strong>Productos conectados:</strong> los planes de Zokify se cobran aquí, y el WhatsApp atiende también a YndiPet y Memora.</p></div>
+      </div>
+    </div>
   </section>
 
   <section>
-    <div class="section-head"><span class="num">02</span><h2>Auditoría interactiva con IA</h2></div>
-    <p>El componente central (<code>AuditModal</code>) recopila datos del negocio del visitante — tipo de negocio, prospectos mensuales, tiempo de respuesta actual, canal — y los envía a un endpoint propio (<code>/api/audit</code>) que devuelve un puntaje de auditoría, una estimación de prospectos perdidos e ingresos adicionales potenciales, con una recomendación generada.</p>
-    <div class="pull">"Si la IA o el backend fallan, el visitante no debe ver un error — debe ver un resultado igual de convincente."</div>
-    <p>Por eso el flujo incluye un <strong>fallback local</strong>: si la llamada a la API falla, se muestra una estimación calculada en el cliente en vez de romper la experiencia, para que el formulario nunca deje al usuario en un callejón sin salida.</p>
+    <div class="section-head"><span class="num">02</span><h2>Arquitectura</h2></div>
+    <p>Frontend en React con prerenderizado de cada ruta pública (para que Google y los buscadores de IA lean HTML completo) y 8 funciones serverless en Vercel que concentran toda la lógica de negocio. Upstash Redis actúa como base de datos, caché y control de abuso.</p>
+    <pre class="tree">api/                              Funciones serverless (lógica de negocio)
+├── admin.ts           (4.582)    Workspace: leads, cotizaciones, EBS, facturación
+├── pro.ts             (1.205)    Audit PRO: cobro, competencia con IA, PDF
+├── audit.ts             (801)    Audit 693: escáner de sitios con 5 puntajes
+├── whatsapp.ts          (742)    Agente de WhatsApp (API oficial de Meta)
+├── pago.ts              (584)    Mercado Pago (CLP) y PayPal (USD)
+├── demo.ts              (411)    Demos personalizadas por prospecto
+├── chat.ts              (182)    Agente de IA del sitio
+└── contact.ts           (153)    Formulario de contacto → bandeja de leads
+
+src/pages/                        22 vistas, entre ellas:
+├── Interno.tsx        (5.171)    Workspace del equipo
+├── ImpulsaPyme.tsx    (2.173)    Programa para pymes por rubro
+├── Boveda.tsx         (1.360)    Portal privado de clientes
+├── EbsView.tsx        (1.297)    Diagnóstico EBS interactivo (canvas)
+└── Audit.tsx · Pago.tsx · Onboarding.tsx · PaginasWeb.tsx · Diagnostico.tsx …
+
+scripts/prerender.mjs             HTML estático por ruta tras el build SSR</pre>
   </section>
 
   <section>
-    <div class="section-head"><span class="num">03</span><h2>Calculadora de ROI y bilingüismo</h2></div>
-    <p>Sección de precios con calculadora de retorno de inversión en tiempo real, y toda la interfaz —textos, formularios, modales— disponible en español e inglés mediante un selector de idioma controlado por estado de React, sin recargar la página.</p>
+    <div class="section-head"><span class="num">03</span><h2>El embudo: de visita a cliente</h2></div>
+    <p>El modelo comercial está construido como una escalera. Cada peldaño entrega valor real por sí solo y lleva naturalmente al siguiente.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h4>Audit 693 Express <span class="price">gratis</span></h4><p>El visitante ingresa la URL de su sitio y en segundos recibe un diagnóstico con puntajes y oportunidades concretas. Ve además una vista previa difuminada del informe pagado, con los títulos reales de sus secciones.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Audit 693 PRO — Informe de Fugas de Dinero <span class="price">$19.990 CLP · USD 21</span></h4><p>Análisis profundo del sitio y de la competencia visible, entregado como PDF descargable y por correo. Se paga con Mercado Pago o PayPal.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Diagnóstico EBS 693 <span class="price">$197.000 CLP</span></h4><p>Sesión ejecutiva de 45 minutos que entrega una hoja de ruta priorizada con ROI estimado. El monto se descuenta del proyecto si el cliente avanza.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h4>Proyecto a medida</h4><p>La propuesta sale del mismo sistema: el diagnóstico se convierte en cotización con un clic, se envía en PDF y, al cerrar, se factura desde el workspace.</p></div></div>
+    </div>
   </section>
 
   <section>
-    <div class="section-head"><span class="num">04</span><h2>Stack técnico</h2></div>
+    <div class="section-head"><span class="num">04</span><h2>Audit 693: el escáner</h2></div>
+    <p>El punto de entrada del embudo. Un escáner propio que visita el sitio del prospecto desde el servidor y lo evalúa en cinco dimensiones, más sondas paralelas a <code>robots.txt</code>, <code>sitemap.xml</code> y <code>llms.txt</code>.</p>
+    <table class="scores">
+      <thead><tr><th>Puntaje</th><th>Qué mide</th></tr></thead>
+      <tbody>
+        <tr><td>Seguridad</td><td>HTTPS y cabeceras de seguridad (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP).</td></tr>
+        <tr><td>SEO</td><td>Estructura técnica para buscadores: metadatos, robots y sitemap.</td></tr>
+        <tr><td>Preparación para IA</td><td>Si el sitio es legible para buscadores de IA, incluido <code>llms.txt</code>.</td></tr>
+        <tr><td>Conversión (CRO)</td><td>Canales de contacto visibles, como WhatsApp, y llamados a la acción.</td></tr>
+        <tr><td>Mensaje</td><td>Claridad de la propuesta de valor.</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><strong>Diseñado para producción:</strong> protección contra SSRF (solo http/https y verificación de destino), límite de 5 escaneos por IP por hora y 80 diarios en total, caché de 7 días por dominio y enlaces permanentes a cada resultado durante 30 días.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Audit 693 PRO: IA en dos etapas</h2></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h4>Investigación de competencia</h4><p>Claude, con búsqueda web del lado del servidor, encuentra entre 3 y 5 competidores directos reales del mismo rubro y zona, y anota qué hacen bien en lo digital. Tiene la instrucción explícita de no inventar competidores.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Informe estructurado</h4><p>Con el contenido del sitio, las respuestas del cliente y esa investigación, un modelo genera el informe validado contra un esquema (Zod). Cadena de respaldo: Groq gpt-oss-120b → gpt-oss-20b → Claude.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Entrega</h4><p>PDF generado en el servidor (PDFKit), enviado por correo con Resend y disponible para descarga durante 90 días. El pago se confirma por webhook de Mercado Pago o captura de PayPal.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Agentes que atienden 24/7</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Agente del sitio</h3>
+        <p>Responde con el conocimiento de la empresa, orienta hacia el diagnóstico y agenda. Groq con respaldo en Claude, límite de mensajes por conversación y control de abuso por IP.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot violet"></span>Agente de WhatsApp</h3>
+        <p>Sobre la API oficial de Meta, en coexistencia con la app de WhatsApp Business. Califica al contacto, comparte el link de agenda y guarda la conversación como lead en el workspace.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Traspaso a una persona</h3>
+        <p>Se aparta solo en cuanto alguien del equipo responde desde el teléfono o el contacto pide hablar con una persona, y se pausa por horas configurables.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Tres marcas, un número</h3>
+        <p>Reconoce si el contacto viene por Uni-Verso693, YndiPet o Memora y responde con el contexto correcto.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Controles de seguridad:</strong> webhooks firmados y verificados con el secreto de la app, interruptor de apagado, tope diario de respuestas y baja automática con "STOP".</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">07</span><h2>Workspace interno: la oficina</h2></div>
+    <p>Una herramienta privada (no indexada) donde el equipo opera el negocio completo, con usuarios y roles: admin, comercial, técnico y personalizado.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Bandeja de leads</h3>
+        <p>Todo lo que entra (formulario, auditorías, WhatsApp) llega a una sola bandeja con estados y prioridad automática según el costo del trabajo manual del prospecto.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Cotizador</h3>
+        <p>Catálogo de módulos, cotizaciones en PDF enviadas por correo, y dos modalidades de trabajo: llave en mano o servicio mensual.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot violet"></span>Consultoría EBS asistida por IA</h3>
+        <p>Audita el sitio del cliente y extrae su logo y colores de marca; la IA propone el mapa de la empresa y las oportunidades a partir de las notas, y el consultor revisa todo antes de enviar.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Facturación electrónica</h3>
+        <p>Emisión ante el SII vía OpenFactura (factura, factura exenta, boleta, boleta exenta) y comprobantes internos para clientes del extranjero.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Bandeja de WhatsApp</h3>
+        <p>Ver las conversaciones del agente, tomar el control, responder y encender o apagar el agente por chat.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot violet"></span>Del diagnóstico a la factura</h3>
+        <p>Un EBS se convierte en cotización, la cotización en factura: el mismo registro recorre todo el ciclo comercial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">08</span><h2>Herramientas para el cliente y la venta</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>EBS interactivo</h3>
+        <p>Link privado por 30 días donde el cliente ve su empresa como un canvas: cada oportunidad es un nodo rojo (la fuga sigue abierta) o verde (resuelta con la propuesta), y el ROI se recalcula al activar cada solución.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Bóveda de clientes</h3>
+        <p>Portal privado con insumos del proyecto, credenciales y facturas electrónicas en PDF, protegido por clave.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot violet"></span>Demos personalizadas</h3>
+        <p>Genera en segundos una demo con el nombre, rubro y foto del prospecto. La IA extrae los datos (nombre, rubro, teléfono, comuna, RUT) desde texto libre, y otra vista arma el mensaje de prospección por WhatsApp.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Cobros internacionales</h3>
+        <p>Mercado Pago en pesos y PayPal en dólares, con detección de visitantes extranjeros. También procesa los planes de suscripción de Zokify.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">09</span><h2>SEO para Google y para buscadores de IA</h2></div>
+    <p>Cada ruta pública se prerenderiza a HTML estático tras un build SSR, con metadatos, datos estructurados y migas de pan por página. El sitio publica además <code>llms.txt</code> y <code>llms-full.txt</code>, y su <code>robots.txt</code> habilita explícitamente a los rastreadores de IA mientras bloquea las rutas privadas.</p>
+    <div class="grid">
+      <div class="card"><p class="big">62</p><p>URLs en el sitemap.</p></div>
+      <div class="card"><p class="big">14</p><p>Páginas "IA para" una industria específica.</p></div>
+      <div class="card"><p class="big">9</p><p>Líneas de servicio con página propia.</p></div>
+      <div class="card"><p class="big">15</p><p>Artículos de blog, en español e inglés.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">10</span><h2>Retos técnicos resueltos</h2></div>
+    <div class="deepdive">
+      <span class="tag">Bitácora de diagnóstico</span>
+      <h3>Producción real, no maqueta</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">El bundler de Vercel no incluía imports entre carpetas y las funciones fallaban en producción (ERR_MODULE_NOT_FOUND)</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Cada función serverless es autocontenida, con la causa documentada en el código</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Un escáner que visita cualquier URL es una puerta a ataques SSRF</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Validación de protocolo y destino, timeouts y límite de tamaño de respuesta</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Endpoints públicos con IA expuestos a abuso y a costos descontrolados</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Límites por IP y globales compartidos en Upstash Redis, más caché de resultados</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Una caída del proveedor de IA dejaba sin respuesta al chat, al WhatsApp o al informe pagado</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Cadena de respaldo Groq 120b → 20b → Claude, con salida validada por esquema</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">El bot de WhatsApp contestaba encima del equipo cuando una persona ya estaba atendiendo</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Detección de mensajes enviados desde el teléfono y pausa automática del agente</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">La investigación de competencia necesita búsqueda web, que Groq no ofrece</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Esa etapa usa Claude, y si falla el informe sigue sin inventar competidores</span></div>
+      </div>
+      <p><strong>Resultado:</strong> una plataforma que opera el negocio de punta a punta y sigue funcionando aunque falle un proveedor.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">11</span><h2>Stack técnico</h2></div>
     <div class="stack-group">
       <span class="lbl">Frontend</span>
-      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Framer Motion</span></div>
+      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite (SSR + prerender)</span><span class="chip">Tailwind CSS</span><span class="chip">React Router</span><span class="chip">React Flow</span><span class="chip">D3-geo</span></div>
     </div>
     <div class="stack-group">
-      <span class="lbl">Backend</span>
-      <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span></div>
+      <span class="lbl">Backend y datos</span>
+      <div class="chips"><span class="chip">Vercel Functions</span><span class="chip">Node.js</span><span class="chip">Upstash Redis</span><span class="chip">Zod</span><span class="chip">PDFKit</span></div>
     </div>
     <div class="stack-group">
-      <span class="lbl">IA &amp; otros</span>
-      <div class="chips"><span class="chip">Google Gemini API</span><span class="chip">Lucide Icons</span></div>
+      <span class="lbl">IA</span>
+      <div class="chips"><span class="chip">Groq (gpt-oss-120b / 20b)</span><span class="chip">Anthropic Claude</span><span class="chip">Búsqueda web del lado del servidor</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Integraciones</span>
+      <div class="chips"><span class="chip">Mercado Pago</span><span class="chip">PayPal</span><span class="chip">OpenFactura (SII)</span><span class="chip">WhatsApp Cloud API</span><span class="chip">Resend</span><span class="chip">Calendly</span><span class="chip">Vercel Analytics</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">12</span><h2>En números</h2></div>
+    <div class="grid">
+      <div class="card"><p class="big">~32.000</p><p>Líneas de TypeScript.</p></div>
+      <div class="card"><p class="big">262</p><p>Commits desde agosto de 2026.</p></div>
+      <div class="card"><p class="big">8</p><p>Funciones serverless con la lógica del negocio.</p></div>
+      <div class="card"><p class="big">2</p><p>Pasarelas de pago, en CLP y USD.</p></div>
     </div>
   </section>
 
   <footer>
-    <span>UniVerso693 · landing de consultoría IA</span>
+    <span>Uni-Verso693 · plataforma central del negocio</span>
     <a class="accent-word" href="https://universo693.com/" target="_blank" rel="noopener">universo693.com</a>
   </footer>
 

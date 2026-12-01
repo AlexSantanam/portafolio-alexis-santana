@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalina — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio: Catalina, copiloto propio de voz y código con IA. Pipeline de voz en tiempo real, memoria semántica RAG, orquestación multi-proveedor con failover y 23 herramientas sobre el ecosistema Uni-Verso693.">
+<link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
+    --line:#2A3230; --accent:#1CB698; --accent-ink:#D3F0EA; --amber:#E2965E;
+    --code-bg:#0B0F0E; --code-ink:#CFE6DE;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{ color: var(--accent); }
+  .volver{ position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); padding: 16px 1.5rem; }
+  .volver a{ display:inline-flex; align-items:center; gap:8px; color: var(--ink-soft); text-decoration:none; font-size: 0.9rem; transition: color .2s; }
+  .volver a:hover{ color: var(--accent); }
+  .wrap{ max-width:780px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1.25rem 4rem; } }
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem; }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.2rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.1rem; color:var(--ink-soft); max-width:62ch; margin:0 0 2.2rem; text-wrap:balance; }
+  .meta-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem; }
+  .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
+  .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
+  .meta-cell .v{ font-size:.92rem; font-weight:500; }
+  section{ margin-bottom:3.4rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
+  .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
+  .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
+  section > p{ max-width:66ch; color:var(--ink); }
+  section > p + p{ margin-top:.9rem; }
+  .pull{ font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.2rem; color:var(--ink-soft); border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:56ch; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
+  .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
+  .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.teal{ background:var(--accent); }
+  .dot.amber{ background:var(--amber); }
+  .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem 1.8rem 1.9rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
+  .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
+  .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
+  .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
+  .stack-group{ margin-bottom:1.3rem; }
+  .stack-group:last-child{ margin-bottom:0; }
+  .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:.78rem; background:var(--surface); border:1px solid var(--line); color:var(--ink); padding:.35rem .7rem; border-radius:7px; }
+  footer{ margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  footer .accent-word{ color:var(--accent); font-weight:600; }
+  footer a{ text-decoration:none; }
+  code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+  .logo-proyecto{ height:72px; width:72px; object-fit:cover; display:block; margin-bottom:1.2rem; border-radius:14px; }
+  pre.tree{ background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:1.2rem 1.4rem; overflow-x:auto; font-family:"IBM Plex Mono",monospace; font-size:.78rem; line-height:1.55; margin-top:1rem; }
+  .flow{ display:flex; flex-direction:column; gap:0; margin-top:1.3rem; }
+  .step{ display:grid; grid-template-columns:2.2rem 1fr; gap:.9rem; position:relative; padding-bottom:1.1rem; }
+  .step:not(:last-child)::before{ content:""; position:absolute; left:1.05rem; top:2.1rem; bottom:0; width:1px; background:var(--line); }
+  .step .n{ width:2.2rem; height:2.2rem; border-radius:50%; background:var(--surface); border:1px solid var(--accent); color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:.8rem; display:flex; align-items:center; justify-content:center; }
+  .step h4{ margin:.25rem 0 .2rem; font-size:.95rem; font-weight:600; }
+  .step p{ margin:0; font-size:.88rem; color:var(--ink-soft); max-width:60ch; }
+  .note{ font-size:.85rem; color:var(--ink-soft); border:1px dashed var(--line); border-radius:10px; padding:.9rem 1.1rem; margin-top:1.2rem; max-width:66ch; }
+  .note strong{ color:var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="volver">
+  <a href="index.html#portfolio">&larr; Volver al portafolio</a>
+</div>
+
+<div class="wrap">
+
+  <img class="logo-proyecto" src="img/logo-catalina-oficial.jpg" alt="Logo Catalina">
+  <span class="eyebrow">Caso de estudio · Agente interno en producción</span>
+  <h1 class="title">Catalina</h1>
+  <p class="dek">Copiloto propio de voz y código: conversación hablada en tiempo real con interrupción natural, memoria semántica de largo plazo, orquestación de modelos con failover automático y 23 herramientas para operar sobre el código real de Uni-Verso693.</p>
+
+  <div class="meta-strip">
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Diseño, arquitectura y desarrollo</span></div>
+    <div class="meta-cell"><span class="k">Tipo</span><span class="v">Agente de voz de escritorio</span></div>
+    <div class="meta-cell"><span class="k">Código propio</span><span class="v">~4.400 líneas de Python</span></div>
+    <div class="meta-cell"><span class="k">Modelos</span><span class="v">Groq (Llama, Whisper) · Gemini</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>El problema y la visión</h2></div>
+    <p>Trabajar en paralelo sobre más de 26 proyectos significa cambiar de contexto todo el tiempo: código, decisiones de negocio, precios, estado de cada cliente. Las herramientas de chat genéricas no conocen ese contexto, y escribir para consultarlas corta el flujo cuando se está programando o en terreno.</p>
+    <p>Catalina nace para resolver eso: un copiloto al que se le habla, en español chileno, que lee y busca directamente en el código real de los proyectos, recuerda decisiones pasadas sin que se le repitan, y razona tanto sobre arquitectura técnica como sobre negocio (precio, oferta, prioridades).</p>
+    <p class="pull">El objetivo no era un chatbot más, sino una interfaz de voz que se sienta como hablar con una colega que ya conoce todo el proyecto.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Arquitectura: base abierta + capas propias</h2></div>
+    <p>Catalina vive dentro de un fork de <strong>Hermes Agent</strong>, un framework de agentes open source de Nous Research, del que reutiliza la estructura de memorias y skills. Sobre esa base, todo lo que define a Catalina es desarrollo propio: el servidor de voz, el loop de herramientas, la orquestación de modelos, la memoria vectorial y la interfaz.</p>
+    <pre class="tree">catalina_app/                      ~4.400 líneas propias
+├── server.py            (2.831)   Servidor de voz, loop de 23 herramientas, orquestación LLM con failover
+├── evolution.py           (531)   Motor de auto-evolución: herramientas dinámicas y mejora de su propio prompt
+├── main.py                (303)   App de escritorio (pywebview) y captura de micrófono
+├── audio_processor.py     (191)   Limpieza y procesamiento de audio
+├── rag_memory.py          (189)   Memoria semántica: FastEmbed + SQLite vectorial, similitud coseno
+├── browser_automation.py  (116)   Navegación web automatizada con Playwright
+├── skills_loader.py       (116)   Carga de 16 skills por palabras clave del contexto
+├── screen_vision.py        (80)   Lectura de pantalla para contexto visual
+├── image_generator.py      (75)   Generación de imágenes (Flux)
+└── ui/                            Interfaz HTML / CSS / JS
+SOUL.md                            Persona, reglas de voz y prioridades de negocio</pre>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Pipeline de voz en tiempo real</h2></div>
+    <p>La parte más exigente del proyecto: lograr que una conversación hablada se sienta natural y no como un walkie-talkie.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h4>Escucha continua con palabra de activación</h4><p>El micrófono queda abierto, pero Catalina solo responde cuando se la nombra o la intención es clara. Las frases típicas de videos o audio de fondo se filtran antes de llegar al modelo.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Reconocimiento biométrico de voz</h4><p>Un módulo propio registra la voz de Alex y la usa para distinguirla de otras voces de la sala, con modo de aislamiento activable por comando.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Transcripción con Whisper</h4><p>Whisper Large v3 Turbo vía Groq, con rotación entre varias claves de API para no cortar la conversación por límites de uso.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h4>Razonamiento y herramientas</h4><p>El modelo decide si responder o ejecutar alguna de sus 23 herramientas (leer código, abrir un proyecto, buscar en internet, ver la pantalla), con contexto recuperado de la memoria RAG.</p></div></div>
+      <div class="step"><span class="n">5</span><div><h4>Síntesis por oraciones en streaming</h4><p>La respuesta se corta por oraciones a medida que llegan los tokens: mientras suena la oración N, la N+1 ya se está sintetizando en paralelo. Voz local con Piper (español rioplatense), con ElevenLabs como opción.</p></div></div>
+      <div class="step"><span class="n">6</span><div><h4>Interrupción natural (barge-in)</h4><p>Se le puede hablar encima mientras responde y se detiene, sin que su propia voz saliendo por los parlantes la interrumpa a sí misma.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Capacidades principales</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot teal"></span>Memoria semántica (RAG)</h3>
+        <p>Embeddings con FastEmbed (BAAI/bge-small-en-v1.5) en una base vectorial propia sobre SQLite. Guarda hechos y decisiones y los recupera por similitud coseno antes de responder.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Orquestación con 3 niveles de failover</h3>
+        <p>Rotación entre múltiples claves de Groq, cambio automático de modelo ante límites de tasa (429/413) y respaldo final a Google Gemini 2.0 Flash.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Visión</h3>
+        <p>Análisis de imágenes adjuntas con Llama 4 Scout y Maverick (con fallback entre ambos) y lectura de lo que hay en pantalla para dar contexto visual a sus respuestas.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Auto-evolución</h3>
+        <p>Puede crear herramientas nuevas en Python en tiempo de ejecución, consolidar conversaciones recientes en su memoria y proponer mejoras a su propio prompt, con cada cambio fechado en una bitácora.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Ojos en el código real</h3>
+        <p>Lee, busca y edita archivos de los proyectos de Uni-Verso693, ejecuta comandos y abre repositorios en VS Code por voz.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>Socia de negocio</h3>
+        <p>Su persona (SOUL.md) prioriza resultados: evalúa precios, ofertas y viabilidad comercial de cada idea, apoyada en 16 skills especializadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Las 23 herramientas</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Código y proyectos</span>
+      <div class="chips"><span class="chip">read_project_file</span><span class="chip">edit_project_file</span><span class="chip">search_code_in_project</span><span class="chip">run_project_command</span><span class="chip">open_vscode_project</span><span class="chip">open_file_or_folder</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Web, visión y creación</span>
+      <div class="chips"><span class="chip">browse_web</span><span class="chip">search_internet</span><span class="chip">open_browser</span><span class="chip">see_screen</span><span class="chip">generate_image</span><span class="chip">compose_email</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Sistema</span>
+      <div class="chips"><span class="chip">system_control</span><span class="chip">open_app</span><span class="chip">spotify_control</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Memoria, voz y auto-evolución</span>
+      <div class="chips"><span class="chip">save_memory</span><span class="chip">enroll_user_voice</span><span class="chip">toggle_voice_isolation</span><span class="chip">read_skill</span><span class="chip">install_skill</span><span class="chip">create_autonomous_tool</span><span class="chip">trigger_evolution_cycle</span><span class="chip">self_improve_system</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Retos técnicos resueltos</h2></div>
+    <p>La mayor parte del trabajo no fue sumar funciones, sino hacer que la voz funcionara bien en un escritorio real, con ruido, parlantes y límites de API.</p>
+    <div class="deepdive">
+      <span class="tag">Bitácora de diagnóstico</span>
+      <h3>Voz, continuidad de servicio y seguridad</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Su propia voz saliendo por los parlantes disparaba falsas interrupciones</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Umbral adaptativo según el volumen de su propia salida, y exigir 5 de 7 frames (~150 ms) de voz armónica real antes de cortar</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Videos o audio de fondo la activaban sin que nadie le hablara</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Filtro de frases típicas de video, puntaje de palabra de activación y verificación biométrica de la voz</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Esperar la respuesta completa antes de hablar generaba silencios largos</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Streaming de tokens a síntesis por oraciones, pre-sintetizando la siguiente mientras suena la actual</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Límites de tasa (429) de Groq cortaban conversaciones en uso intensivo</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Rotación de claves, cambio de modelo y respaldo final a Gemini, sin intervención manual</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Claves de API escritas directamente en el código fuente</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Migración a variables de entorno y revisión del repositorio para descartar otras claves expuestas</span></div>
+      </div>
+      <p><strong>Resultado:</strong> una conversación hablada continua, que tolera ruido de fondo y caídas de proveedor sin que el usuario lo note.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">07</span><h2>Stack técnico</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Modelos</span>
+      <div class="chips"><span class="chip">Groq API</span><span class="chip">Llama 4 Scout / Maverick</span><span class="chip">Whisper Large v3 Turbo</span><span class="chip">Google Gemini 2.0 Flash</span><span class="chip">Flux</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Memoria y datos</span>
+      <div class="chips"><span class="chip">FastEmbed</span><span class="chip">BAAI/bge-small</span><span class="chip">SQLite vectorial</span><span class="chip">NumPy</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Voz y escritorio</span>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Piper TTS</span><span class="chip">ElevenLabs</span><span class="chip">sounddevice</span><span class="chip">pywebview</span><span class="chip">Playwright</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Base</span>
+      <div class="chips"><span class="chip">Hermes Agent (open source, Nous Research)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">08</span><h2>En números</h2></div>
+    <div class="grid">
+      <div class="card"><h3>~4.400</h3><p>Líneas de Python propias en la capa de Catalina.</p></div>
+      <div class="card"><h3>23</h3><p>Herramientas que el modelo puede ejecutar por voz.</p></div>
+      <div class="card"><h3>3 niveles</h3><p>De failover entre claves, modelos y proveedores.</p></div>
+      <div class="card"><h3>26+</h3><p>Proyectos de Uni-Verso693 accesibles desde su contexto.</p></div>
+    </div>
+    <p class="note"><strong>Sobre la demo:</strong> Catalina corre en local, con acceso al sistema de archivos y a herramientas del escritorio, por lo que no se publica como demo abierta. Puedo mostrarla funcionando en una entrevista o videollamada.</p>
+  </section>
+
+  <footer>
+    <span>Catalina · agente de voz y código con IA</span>
+    <span class="accent-word">Uso interno — demo en vivo a pedido</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
