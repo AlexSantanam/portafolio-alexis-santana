@@ -177,7 +177,7 @@ const traducciones = {
         "item.f3.p": "Professional certification in product management and prioritization under agile methodologies.",
         "item.f4.p": "Certification in software project leadership.",
         "item.f5.p": "Fundamentals of product management, prioritization and work with cross-functional teams.",
-        "item.f6.h4": "Frontend Developer (React, JS, HTML, CSS)<i class=\"fa-solid fa-arrow-up-right-from-square\"></i>",
+        "item.f6.h4": "Full Stack Developer (React, JS, HTML, CSS)<i class=\"fa-solid fa-arrow-up-right-from-square\"></i>",
         "item.f6.p": "Intensive Frontend development bootcamp, technical foundation for understanding development teams' work.",
         "item.f9.h4": "Artificial Intelligence for Project Leaders<i class=\"fa-solid fa-arrow-up-right-from-square\"></i>",
         "item.f9.p": "Course focused on applying Artificial Intelligence to project management and leadership.",
