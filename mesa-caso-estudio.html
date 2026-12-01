@@ -112,23 +112,16 @@
   </section>
 
   <section>
-    <div class="section-head"><span class="num">02</span><h2>Los integrantes</h2></div>
+    <div class="section-head"><span class="num">02</span><h2>Los integrantes y su jerarquía</h2></div>
+    <p>La mesa tiene una cadena de mando clara, para que el debate termine en decisiones y no en opiniones sueltas.</p>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h4>Alex — Dirección de la mesa</h4><p>Plantea el problema, elige el modo de trabajo y es el único que autoriza pasar a la fase de ejecución.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Antigravity — Ingeniero en Jefe</h4><p>Arquitectura y sistemas. Abre el análisis con un diagnóstico, define el plan, reparte órdenes concretas a Claude y Catalina y emite el dictamen final del consenso. Corre sobre Qwen 3.8 27B en Groq, con respaldo local en Ollama.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Claude — Auditor Crítico</h4><p>Razonamiento y código. Audita lo que propone el Ingeniero en Jefe contra los archivos reales, detecta riesgos y especifica la corrección. Corre como Claude Code real, con herramientas de solo lectura.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h4>Catalina — Socia Local</h4><p>Negocio y ejecución. Toma las correcciones acordadas y las baja a acciones concretas en los proyectos locales. Lee sus propios logs y puede despachar órdenes reales a su servidor de voz.</p></div></div>
+    </div>
+    <p style="margin-top:1.4rem">Y dos apoyos que no deliberan, pero participan en la conversación:</p>
     <div class="grid">
-      <div class="card">
-        <h3><span class="dot orange"></span>Claude</h3>
-        <span class="who">Claude Code CLI · modo headless</span>
-        <p>Auditor de código y estrategia técnica. Corre como proceso real de Claude Code con herramientas de solo lectura (leer, buscar y comandos de diagnóstico), así que revisa archivos de verdad en vez de suponer.</p>
-      </div>
-      <div class="card">
-        <h3><span class="dot violet"></span>Catalina</h3>
-        <span class="who">Groq · conectada a su servidor de voz</span>
-        <p>La socia del negocio. Lee sus propios logs y su bitácora de auto-mejora, y puede despachar órdenes reales a su servidor cuando se le pide investigar o mejorarse.</p>
-      </div>
-      <div class="card">
-        <h3><span class="dot sky"></span>Antigravity</h3>
-        <span class="who">Qwen 3.8 27B en Groq · respaldo local en Ollama</span>
-        <p>Rol de arquitectura y sistemas: diagnostica con la evidencia inyectada y reparte órdenes concretas al resto del equipo.</p>
-      </div>
       <div class="card">
         <h3><span class="dot teal"></span>Terminal PowerShell</h3>
         <span class="who">Ejecución real en Windows</span>
@@ -197,7 +190,7 @@
     <div class="section-head"><span class="num">07</span><h2>Stack técnico</h2></div>
     <div class="stack-group">
       <span class="lbl">Agentes</span>
-      <div class="chips"><span class="chip">Claude Code CLI (headless)</span><span class="chip">Groq · Qwen 3.8 27B</span><span class="chip">Ollama (local)</span><span class="chip">Catalina</span></div>
+      <div class="chips"><span class="chip">Antigravity · Ingeniero en Jefe (Qwen 3.8 27B en Groq)</span><span class="chip">Claude · Auditor Crítico (Claude Code CLI)</span><span class="chip">Catalina · Socia Local (Groq)</span><span class="chip">Ollama (respaldo local)</span></div>
     </div>
     <div class="stack-group">
       <span class="lbl">Servidor</span>
