@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI War Room — Caso de Estudio | Alexis Santana</title>
+<meta name="description" content="Caso de estudio: AI War Room, una mesa redonda multi-agente donde Claude Code, Catalina y un agente de arquitectura debaten y ejecutan sobre proyectos reales, con terminal protegida y acceso remoto seguro.">
+<link rel="icon" type="image/x-icon" href="img/favicon-as.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#101412; --surface:#171C1A; --ink:#ECEFED; --ink-soft:#A8B2AD; --ink-faint:#6C756F;
+    --line:#2A3230; --accent:#1CB698; --amber:#E2965E; --violet:#A87BFF; --sky:#38BDF8; --orange:#F97316;
+    --code-bg:#0B0F0E; --code-ink:#CFE6DE;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--ground); color:var(--ink); font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a{ color: var(--accent); }
+  .volver{ position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); padding: 16px 1.5rem; }
+  .volver a{ display:inline-flex; align-items:center; gap:8px; color: var(--ink-soft); text-decoration:none; font-size: 0.9rem; transition: color .2s; }
+  .volver a:hover{ color: var(--accent); }
+  .wrap{ max-width:820px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+  @media (max-width:640px){ .wrap{ padding:2.5rem 1rem 4rem; } }
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 1.1rem; }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  h1.title{ font-size:clamp(2.2rem,5.5vw,3.4rem); font-weight:700; letter-spacing:-.02em; margin:0 0 .6rem; text-wrap:balance; }
+  .dek{ font-size:1.12rem; color:var(--ink-soft); max-width:64ch; margin:0 0 2rem; text-wrap:balance; }
+  .shot{ margin:0 0 2.4rem; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); background:#0b0d12; }
+  .shot img{ display:block; width:100%; height:auto; }
+  .shot figcaption{ font-size:.8rem; color:var(--ink-faint); padding:.6rem .9rem; border-top:1px solid var(--line); background:var(--surface); }
+  .meta-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:3rem; }
+  .meta-cell{ background:var(--surface); padding:.9rem 1.1rem; }
+  .meta-cell .k{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.65rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.3rem; }
+  .meta-cell .v{ font-size:.92rem; font-weight:500; }
+  section{ margin-bottom:3.6rem; }
+  .section-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line); }
+  .section-head .num{ font-family:"IBM Plex Mono", monospace; font-size:.75rem; color:var(--ink-faint); }
+  .section-head h2{ font-weight:600; letter-spacing:.01em; margin:0; text-transform:uppercase; font-size:.8rem; color:var(--ink-soft); }
+  section > p{ max-width:68ch; color:var(--ink); }
+  section > p + p{ margin-top:.9rem; }
+  .pull{ font-family:"Source Serif 4", Georgia, serif; font-style:italic; font-size:1.22rem; color:var(--ink-soft); border-left:2px solid var(--amber); padding-left:1.1rem; margin:1.4rem 0; max-width:58ch; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.9rem; margin-top:1.3rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; box-shadow:var(--shadow); }
+  .card h3{ font-size:.95rem; font-weight:600; margin:0 0 .4rem; display:flex; align-items:center; gap:.5rem; }
+  .card p{ font-size:.87rem; color:var(--ink-soft); margin:0; }
+  .card .who{ font-family:"IBM Plex Mono",monospace; font-size:.68rem; color:var(--ink-faint); display:block; margin-bottom:.5rem; }
+  .card .big{ font-size:1.6rem; font-weight:700; margin:0 0 .2rem; color:var(--ink); }
+  .dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot.sky{ background:var(--sky); } .dot.orange{ background:var(--orange); } .dot.violet{ background:var(--violet); }
+  .dot.teal{ background:var(--accent); } .dot.amber{ background:var(--amber); }
+  .flow{ display:flex; flex-direction:column; margin-top:1.3rem; }
+  .step{ display:grid; grid-template-columns:2.4rem 1fr; gap:.9rem; position:relative; padding-bottom:1.2rem; }
+  .step:not(:last-child)::before{ content:""; position:absolute; left:1.15rem; top:2.3rem; bottom:0; width:1px; background:var(--line); }
+  .step .n{ width:2.4rem; height:2.4rem; border-radius:50%; background:var(--surface); border:1px solid var(--accent); color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:.78rem; display:flex; align-items:center; justify-content:center; }
+  .step h4{ margin:.3rem 0 .2rem; font-size:.97rem; font-weight:600; }
+  .step p{ margin:0; font-size:.88rem; color:var(--ink-soft); max-width:62ch; }
+  .deepdive{ background:var(--code-bg); color:var(--code-ink); border-radius:14px; padding:1.8rem; margin-top:1.4rem; box-shadow:var(--shadow); }
+  @media (max-width:640px){ .deepdive{ padding:1.3rem 1.1rem; } }
+  .deepdive .tag{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); display:block; margin-bottom:.8rem; }
+  .deepdive h3{ font-size:1.15rem; font-weight:600; margin:0 0 1rem; color:#fff; }
+  .trace{ display:flex; flex-direction:column; gap:.55rem; margin:0 0 1.2rem; font-family:"IBM Plex Mono", monospace; font-size:.8rem; }
+  .trace-line{ display:grid; grid-template-columns:5.6rem 1fr; gap:.8rem; align-items:baseline; border-bottom:1px dashed rgba(255,255,255,.1); padding-bottom:.5rem; }
+  .trace-line:last-child{ border-bottom:none; padding-bottom:0; }
+  .trace-line .lbl{ color:var(--amber); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .trace-line .val{ color:var(--code-ink); opacity:.92; }
+  .deepdive p{ font-size:.92rem; color:rgba(220,234,229,.85); max-width:62ch; margin:0 0 .8rem; }
+  .deepdive p:last-child{ margin-bottom:0; }
+  .deepdive strong{ color:#fff; font-weight:600; }
+  .stack-group{ margin-bottom:1.3rem; }
+  .stack-group .lbl{ font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.55rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:.78rem; background:var(--surface); border:1px solid var(--line); color:var(--ink); padding:.35rem .7rem; border-radius:7px; }
+  .note{ font-size:.85rem; color:var(--ink-soft); border:1px dashed var(--line); border-radius:10px; padding:.9rem 1.1rem; margin-top:1.2rem; max-width:68ch; }
+  .note strong{ color:var(--ink); }
+  footer{ margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  footer .accent-word{ color:var(--accent); font-weight:600; }
+  code{ background: rgba(255,255,255,.06); padding: .1em .35em; border-radius: 4px; font-family: "IBM Plex Mono", monospace; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<div class="volver">
+  <a href="index.html#portfolio">&larr; Volver al portafolio</a>
+</div>
+
+<div class="wrap">
+
+  <span class="eyebrow">Caso de estudio · Herramienta interna en producción</span>
+  <h1 class="title">AI War Room</h1>
+  <p class="dek">Una mesa redonda multi-agente: Claude Code, Catalina y un agente de arquitectura debaten, llegan a acuerdos y ejecutan sobre los proyectos reales de Uni-Verso693, con una terminal protegida y acceso seguro desde el celular.</p>
+
+  <figure class="shot">
+    <img src="img/mesa-war-room.jpg" alt="Interfaz del AI War Room con los tres agentes y los modos de trabajo">
+    <figcaption>La mesa en local: los tres integrantes, los modos de trabajo y el acceso a la terminal.</figcaption>
+  </figure>
+
+  <div class="meta-strip">
+    <div class="meta-cell"><span class="k">Rol</span><span class="v">Diseño, arquitectura y desarrollo</span></div>
+    <div class="meta-cell"><span class="k">Tipo</span><span class="v">Orquestación multi-agente</span></div>
+    <div class="meta-cell"><span class="k">Código</span><span class="v">~2.700 líneas (Python + JS/TS)</span></div>
+    <div class="meta-cell"><span class="k">Acceso</span><span class="v">Local + remoto por túnel cifrado</span></div>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>El problema</h2></div>
+    <p>Cada modelo de IA tiene fortalezas distintas: uno es mejor auditando código, otro razonando arquitectura, otro conoce el contexto del negocio. Consultarlos por separado significa copiar y pegar contexto entre ventanas, y ninguno ve lo que dijeron los demás.</p>
+    <p>El AI War Room los sienta en la misma mesa: comparten el mismo estado del proyecto, se responden entre ellos y, cuando hay acuerdo, ejecutan.</p>
+    <p class="pull">Pasar de "un asistente" a "un equipo de agentes" que se revisan entre sí.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Los integrantes</h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot orange"></span>Claude</h3>
+        <span class="who">Claude Code CLI · modo headless</span>
+        <p>Auditor de código y estrategia técnica. Corre como proceso real de Claude Code con herramientas de solo lectura (leer, buscar y comandos de diagnóstico), así que revisa archivos de verdad en vez de suponer.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot violet"></span>Catalina</h3>
+        <span class="who">Groq · conectada a su servidor de voz</span>
+        <p>La socia del negocio. Lee sus propios logs y su bitácora de auto-mejora, y puede despachar órdenes reales a su servidor cuando se le pide investigar o mejorarse.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot sky"></span>Antigravity</h3>
+        <span class="who">Qwen 3.8 27B en Groq · respaldo local en Ollama</span>
+        <p>Rol de arquitectura y sistemas: diagnostica con la evidencia inyectada y reparte órdenes concretas al resto del equipo.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot teal"></span>Terminal PowerShell</h3>
+        <span class="who">Ejecución real en Windows</span>
+        <p>Cuando un agente propone un comando de diagnóstico, la mesa lo ejecuta y publica la salida real en el chat, pasando antes por una guardia de seguridad.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot amber"></span>n8n / Sistema</h3>
+        <span class="who">Reportes automáticos</span>
+        <p>Los flujos de n8n publican sus reportes en la misma conversación, identificados como sistema y no como persona.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Modos de trabajo</h2></div>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><div><h4>Mesa Redonda</h4><p>Chat grupal: todos responden la consulta, o solo los que se mencionan con <code>@claude</code>, <code>@catalina</code> o <code>@antigravity</code>.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h4>Modo Debate</h4><p>Antigravity propone una estrategia, Claude la critica y señala riesgos, y Catalina baja la conclusión a acciones concretas en los proyectos.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h4>Consenso Autónomo</h4><p>Deliberación en cuatro pasos: Antigravity diagnostica y define el plan, Claude audita el código y propone la corrección, Catalina alinea la ejecución en los proyectos, y Antigravity emite un dictamen final unificado.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h4>Fase operativa</h4><p>Cuando la orden empieza con una palabra de ejecución ("háganlo", "ejecuten", "procedan"), cada agente toma su parte del acuerdo y la ejecuta, y los comandos resultantes pasan por la terminal.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Contexto compartido</h2></div>
+    <p>Para que los agentes no se contradigan, todos reciben la misma fuente de verdad en cada turno:</p>
+    <div class="grid">
+      <div class="card"><h3><span class="dot teal"></span>Estado del ecosistema</h3><p>Un documento compartido con el estado real de servicios, proyectos y reglas de trabajo, que mantienen los propios agentes entre sesiones.</p></div>
+      <div class="card"><h3><span class="dot violet"></span>Logs reales</h3><p>Las últimas líneas del log de Catalina y de su bitácora de evolución, para diagnosticar con evidencia y no de memoria.</p></div>
+      <div class="card"><h3><span class="dot amber"></span>Memoria de la mesa</h3><p>Los turnos anteriores de la conversación, para dar continuidad a lo ya debatido.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Seguridad: una terminal real, con guardia</h2></div>
+    <p>Darle una terminal a agentes de IA es potente y peligroso. La mesa lo resuelve en capas:</p>
+    <div class="grid">
+      <div class="card"><h3><span class="dot teal"></span>Lista de comandos permitidos</h3><p>Solo se ejecuta automáticamente un bloque que empieza con un comando de diagnóstico conocido (git, node, npm, Get-, Test-, etc.) y de hasta 25 líneas.</p></div>
+      <div class="card"><h3><span class="dot amber"></span>26 patrones bloqueados</h3><p>Se revisa el bloque completo, no solo la primera línea: borrar archivos, formatear, matar procesos, apagar, cambiar permisos, servicios o red queda bloqueado y se informa en el chat.</p></div>
+      <div class="card"><h3><span class="dot orange"></span>Claude de solo lectura</h3><p>Claude corre con un archivo de permisos que deniega por defecto todo lo que no sea lectura y diagnóstico. No puede escribir ni editar archivos.</p></div>
+      <div class="card"><h3><span class="dot violet"></span>Acceso remoto protegido</h3><p>El servidor solo escucha en la máquina local. Desde fuera se entra por un túnel cifrado, con una clave maestra aleatoria comparada en tiempo constante y bloqueo de 15 minutos tras 5 intentos fallidos.</p></div>
+    </div>
+    <p class="note"><strong>Límites de tiempo:</strong> cada comando de terminal tiene 40 segundos y cada consulta a Claude 110. Si se exceden, se termina el árbol de procesos completo para no dejar nada colgado.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">06</span><h2>Retos técnicos resueltos</h2></div>
+    <div class="deepdive">
+      <span class="tag">Bitácora de diagnóstico</span>
+      <h3>Lo que solo aparece al probar en vivo</h3>
+      <div class="trace">
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Los permisos de Claude pasados por línea de comandos se corrompían: cmd.exe interpretaba los paréntesis como sintaxis propia, y en una prueba real Claude pudo borrar una carpeta</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Permisos en un archivo JSON que nunca pasa por el parser de cmd.exe, y denegación automática de todo lo no permitido</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">La lista negra revisaba solo la primera línea: un comando inocente arriba podía esconder uno destructivo más abajo en el mismo bloque</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Expresiones regulares sobre el bloque completo, independientes del orden de parámetros y de las comillas</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Claude se quedaba colgado esperando una confirmación de permisos que nadie podía responder</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Modo sin prompts interactivos y límite de tiempo con cierre del árbol de procesos</span></div>
+        <div class="trace-line"><span class="lbl">Síntoma</span><span class="val">Esperar a que los tres agentes terminaran dejaba la pantalla congelada</span></div>
+        <div class="trace-line"><span class="lbl">Arreglo</span><span class="val">Turnos en segundo plano con indicadores de "escribiendo" por agente y respuestas que aparecen a medida que llegan</span></div>
+      </div>
+      <p><strong>Resultado:</strong> agentes con acceso real al sistema, pero dentro de límites que se probaron atacándolos, no solo asumiéndolos.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">07</span><h2>Stack técnico</h2></div>
+    <div class="stack-group">
+      <span class="lbl">Agentes</span>
+      <div class="chips"><span class="chip">Claude Code CLI (headless)</span><span class="chip">Groq · Qwen 3.8 27B</span><span class="chip">Ollama (local)</span><span class="chip">Catalina</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Servidor</span>
+      <div class="chips"><span class="chip">Python</span><span class="chip">ThreadingHTTPServer</span><span class="chip">ThreadPoolExecutor</span><span class="chip">PowerShell</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Interfaz y acceso</span>
+      <div class="chips"><span class="chip">PWA</span><span class="chip">React + TypeScript (interfaz remota)</span><span class="chip">Cloudflare Tunnel</span><span class="chip">Reconocimiento de voz</span></div>
+    </div>
+    <div class="stack-group">
+      <span class="lbl">Automatización</span>
+      <div class="chips"><span class="chip">n8n</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">08</span><h2>En números</h2></div>
+    <div class="grid">
+      <div class="card"><p class="big">3 + 2</p><p>Agentes de IA, más la terminal y n8n en la misma conversación.</p></div>
+      <div class="card"><p class="big">4</p><p>Modos de trabajo, de charla libre a ejecución.</p></div>
+      <div class="card"><p class="big">26</p><p>Patrones de comandos peligrosos bloqueados.</p></div>
+      <div class="card"><p class="big">~2.700</p><p>Líneas entre servidor, conectores e interfaces.</p></div>
+    </div>
+    <p class="note"><strong>Sobre la demo:</strong> la mesa tiene acceso a una terminal real, por eso no se publica abierta. Puedo mostrarla funcionando en una entrevista o videollamada. Ver también el caso de estudio de <a href="catalina-caso-estudio.html">Catalina</a>, una de sus integrantes.</p>
+  </section>
+
+  <footer>
+    <span>AI War Room · orquestación multi-agente</span>
+    <span class="accent-word">Uso interno — demo en vivo a pedido</span>
+  </footer>
+
+</div>
+
+</body>
+</html>

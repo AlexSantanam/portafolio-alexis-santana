@@ -211,6 +211,7 @@ const traducciones = {
         "portfolio.usoInterno": "Internal agent in production",
         "portfolio.sitio": "View site",
         "portfolio.caso": "View case study",
+        "portfolio.mesa": "View AI War Room",
         "portfolio.titulo2": "HIGHLIGHTED EXPERIENCE",
 
         "logro.h1": "Full-Stack Development",
