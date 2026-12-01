@@ -136,7 +136,7 @@ const traducciones = {
         "banner.subtitulo": "Product Owner | Full-Stack &amp; Applied AI | Business Analysis",
 
         "sobremi.titulo": "About Me",
-        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> I come from the business side —product management and functional analysis— and over the last few years I added the technical side: designing and building digital products end to end, from data architecture to integrating AI in production. I've built and maintained real platforms, with payments, authentication and database-level security, not just mockups. I complement this with training in Artificial Intelligence and Prompt Engineering, applying it where it actually adds value.",
+        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Full-stack developer specialized in orchestrating AI systems in production: I design and implement multi-provider integrations (Google Gemini, Groq, Claude) with automatic failover architectures to ensure service continuity, and automate business workflows with n8n. I come from the business side —product management and functional analysis— which lets me translate real needs into applied AI solutions and communicate them clearly to non-technical teams. I've built and maintained real platforms, with payments, authentication and database-level security, not just demos.",
 
         "personal.titulo": "Personal Information",
         "personal.cumpleanos": "Birthday",
@@ -162,6 +162,8 @@ const traducciones = {
         "skills.ia.grupo2": "Generative AI (Video / Image)",
         "skills.ia.grupo3": "Automation",
         "skills.ia.grupo4": "AI Integrated in Product",
+        "skills.ia.grupo5": "Development &amp; Version Control",
+        "skills.ia.grupo6": "Data &amp; Infrastructure",
 
         "curriculum.titulo": "Resume",
         "curriculum.formacion.titulo": "Education & Certifications",
