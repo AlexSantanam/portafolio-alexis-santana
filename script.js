@@ -181,7 +181,7 @@ const traducciones = {
         "item.f5.p": "Fundamentals of product management, prioritization and work with cross-functional teams.",
         "item.f6.h4": "Full Stack Developer (React, Node.js, Express, REST APIs)",
         "item.f6.p": "Intensive Full Stack development bootcamp: frontend with React and backend with Node.js, Express and REST APIs.",
-        "item.f9.h4": "Artificial Intelligence for Project Leaders<i class=\"fa-solid fa-arrow-up-right-from-square\"></i>",
+        "item.f9.h4": "Artificial Intelligence for Project Leaders",
         "item.f9.fecha": "Jul 2026",
         "item.f9.p": "Course focused on applying Artificial Intelligence to project management and leadership.",
         "item.f10.fecha": "Jul 2026",
