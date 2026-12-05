@@ -152,6 +152,16 @@ html{
     background-color: #004182;
     border-color: #004182;
 }
+.inicio .contenido-banner .redes a.github,
+footer .redes a.github{
+    background-color: #24292f;
+    border-color: #444d56;
+}
+.inicio .contenido-banner .redes a.github:hover,
+footer .redes a.github:hover{
+    background-color: #161b22;
+    border-color: #1CB698;
+}
 .sobremi{
     background-color: #1e2326;
     color: #fff;
