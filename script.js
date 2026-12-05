@@ -133,15 +133,14 @@ const traducciones = {
         "nav.portfolio": "PORTFOLIO",
         "nav.contacto": "CONTACT",
 
-        "banner.subtitulo": "AI Systems Orchestrator | Full-Stack Developer | Product Owner",
+        "banner.subtitulo": "Full-Stack & AI Engineer | AI Systems Orchestration",
 
         "sobremi.titulo": "About Me",
-        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Full-stack developer specialized in orchestrating AI systems in production: I design and implement multi-provider integrations (Google Gemini, Groq, Claude) with automatic failover architectures to ensure service continuity, and automate business workflows with n8n. I come from the business side —product management and functional analysis— which lets me translate real needs into applied AI solutions and communicate them clearly to non-technical teams. I've built and maintained real platforms, with payments, authentication and database-level security, not just demos.",
+        "sobremi.bio": "<span>Hi, I'm Alex Santana.</span> Full-stack developer specialized in orchestrating AI systems in production: I design and implement multi-provider integrations (Google Gemini, Groq, Claude) with automatic failover architectures to ensure service continuity, and automate business workflows with n8n. I come from the business side —product management and functional analysis— which lets me translate real needs into applied AI solutions and communicate them clearly to non-technical teams. I work on production platforms —with payments, authentication and database-level security— and I'm comfortable moving between business and code.",
 
         "personal.titulo": "Personal Information",
-        "personal.cumpleanos": "Birthday",
         "personal.telefono": "Phone",
-        "personal.direccion": "Address",
+        "personal.direccion": "Location",
         "personal.cargo": "Position",
 
         "intereses.titulo": "Interests",
@@ -201,7 +200,9 @@ const traducciones = {
         "item.e5.p": "Operational and commercial management of the branch, team coordination and fleet logistics for the mining and industrial sector, implementation of commercial strategies and management indicator control.",
 
         "portfolio.titulo1": "CURRENT PROJECTS",
-        "portfolio.p1": "The core business platform — AI-powered audit funnel, web and WhatsApp agents, payments, electronic invoicing and an internal sales workspace.",
+        "portfolio.nombre1": "AI Audit Platform",
+        "portfolio.titulo3": "OTHER PROJECTS",
+        "portfolio.p1": "AI-powered audit funnel, web and WhatsApp agents, payments, electronic invoicing and an internal sales workspace.",
         "portfolio.p2": "Real Estate Management — Corporate website with property catalog and personalized advisory.",
         "portfolio.p3": "Digital memorials — Life legacies with photos, videos and family stories, forever.",
         "portfolio.p4": "Pet social network — Feed and reels, GPS walks, digital medical record and real-time SOS alerts.",
